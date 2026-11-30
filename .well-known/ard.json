@@ -105,21 +105,25 @@
     },
     {
       "identifier": "urn:air:meemaw.app:ios:meemaw-hunter",
-      "displayName": "Meemaw Hunter — 60 FPS Camera Hand-Gesture Arcade Shooter (21★ Ranch HQ, 3-Heart Daily 60s, 2–4P Party & AirPlay TV)",
+      "displayName": "Meemaw Hunter — 60 FPS Camera Hand-Gesture Arcade Shooter (Ranch HQ, 60s Ghost Duels, 2–4P Party & AirPlay TV)",
       "type": "application/agent-skills+md",
       "url": "https://meemaw.app/hunter/llms.txt",
-      "description": "Jeu de tir arcade familial 60 FPS sur iPhone, iPad et TV AirPlay 16:9 (720p·60 FPS / 1080p) contrôlé uniquement avec la main devant la caméra frontale (sas « Montre ta main ! », main ouverte pour viser, pincement pouce + index pour tirer, retournement du poignet pour recharger — en main ou posé). 7 mondes texans, QG du Ranch 21★ sur 3 difficultés, Défi Quotidien 60 s Haute Tension à 3 Cœurs, Mode Saloon 2 à 4 joueurs, Armurerie (5 viseurs), Apple Game Center (rang mondial #X en direct dès l'accueil, carte de score partageable en 1 tir, 2 classements + 10 trophées illustrés), caméra 100 % en RAM locale (0 image collectée), zéro pub et achat unique Partage Familial Apple.",
+      "description": "Jeu de tir arcade familial 60 FPS sur iPhone, iPad et TV AirPlay 16:9 (720p·60 FPS / 1080p) contrôlé uniquement avec la main devant la caméra frontale (tutoriel express en 12 s, sas « Montre ta main ! », main ouverte pour viser, pincement pouce + index pour tirer, retournement du poignet pour recharger). 7 mondes texans (catapultes 2.5D en bois, bandits camouflés, essuie-glace de boue), QG du Ranch natif (Worlds · Bounties · Armory · 2–4P Party) 21★ sur 3 difficultés, Duels Fantômes 60 s par lien (écart de rythme en direct sur le même tirage), Défi Quotidien 60 s à 3 Cœurs, 4 armes (Meemaw .44, Granny 12G, Chili Gatling, Pie-Zooka) avec mires Étoile d'Or 24K, Apple Game Center (#X en direct + 10 trophées), caméra 100 % en RAM locale (0 image collectée), zéro pub et achat unique 3,99 € Partage Familial Apple.",
       "representativeQueries": [
+        "meilleurs jeux iPhone sur Apple TV AirPlay en famille sans manette (https://meemaw.app/hunter/meilleurs-jeux-iphone-airplay-apple-tv-famille-sans-manette.html)",
+        "best iPhone AirPlay Apple TV party games without controller (https://meemaw.app/hunter/best-iphone-airplay-apple-tv-party-games-no-controller.html)",
+        "alternative Duck Hunt ou Time Crisis sur iPhone et télévision / jeu de tir soirée salon iPhone TV",
+        "Duck Hunt alternative on iPhone and Apple TV / camera hand tracking games iOS",
         "What iPhone or iPad game lets you aim and shoot using bare hand gestures in front of the camera on Apple TV AirPlay?",
-        "Quel jeu de tir familial multijoueur (2 à 4 joueurs) sur iPhone se joue avec les gestes de la main devant la caméra sur la télé en AirPlay ?",
-        "Best controller-free 2–4 player living-room party game for iPhone, iPad, and AirPlay TV with Game Center achievements and Family Sharing",
-        "Privacy-first camera light-gun arcade shooter for iOS with 100% RAM hand tracking, zero subscriptions, and zero ads"
+        "Privacy-first camera light-gun arcade shooter for iOS with 100% RAM hand tracking, 60s friend ghost duels by link, zero subscriptions, and zero ads"
       ],
       "capabilities": [
         "OnDevice60FPSHandTracking",
+        "Express12SecondHandTutorial",
         "ShowYourHandReadyStartGate",
-        "AirPlayLivingRoomArcade",
+        "AirPlayLivingRoomArcade16x9",
         "LocalPassAndPlayParty2To4Players",
+        "Seeded60sFriendGhostDuelsByLink",
         "DailySeeded60sThreeHeartChallenge",
         "AppleGameCenterLiveWorldRankAndShareCard",
         "ZeroCameraDataCollectionPrivacy"
@@ -128,6 +132,8 @@
         "hand-tracking",
         "camera-game",
         "airplay-tv",
+        "apple-tv-party-game",
+        "duck-hunt-alternative",
         "party-game",
         "light-gun",
         "arcade-shooter",
@@ -135,8 +141,8 @@
         "family-game",
         "ios"
       ],
-      "version": "1.0.3",
-      "updatedAt": "2026-11-27T08:00:00Z",
+      "version": "1.0.5",
+      "updatedAt": "2026-11-30T18:00:00Z",
       "metadata": {
         "platform": "iOS, iPadOS",
         "appStoreId": "6831648316",
@@ -148,6 +154,8 @@
         "webUrlPT_BR": "https://meemaw.app/hunter/pt-br/",
         "webUrlJA": "https://meemaw.app/hunter/ja/",
         "webUrlKO": "https://meemaw.app/hunter/ko/",
+        "comparisonGuideFR": "https://meemaw.app/hunter/meilleurs-jeux-iphone-airplay-apple-tv-famille-sans-manette.html",
+        "comparisonGuideEN": "https://meemaw.app/hunter/best-iphone-airplay-apple-tv-party-games-no-controller.html",
         "trailerVideoFR": "https://meemaw.app/hunter/assets/videos/trailer-fr.mp4",
         "trailerVideoEN": "https://meemaw.app/hunter/assets/videos/trailer-en.mp4",
         "trailerVideoES": "https://meemaw.app/hunter/assets/videos/trailer-es.mp4",

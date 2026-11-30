@@ -756,7 +756,7 @@ function buildHunterJsonLd(lang, p) {
                 '@type': 'VideoGame',
                 name: 'Meemaw Hunter',
                 alternateName: ['MeemawHunter: AR Hand Shooter', 'MeemawHunter: Jeu Tir Caméra', 'Meemaw Hunter 60 FPS'],
-                softwareVersion: '1.0.3',
+                softwareVersion: '1.0.5',
                 url: pageUrl,
                 downloadUrl: hStore,
                 installUrl: hStore,
@@ -926,6 +926,15 @@ for (const lang of ['en', 'es', 'de', 'it', 'pt-br', 'ja', 'ko']) {
         .replace('ct=web_hunter_nav_fr&amp;mt=8', `ct=web_hunter_nav_${lang}&amp;mt=8`)
         .replace('ct=web_hunter_hero_fr&amp;mt=8', `ct=web_hunter_hero_${lang}&amp;mt=8`);
 
+    const guideHref = '/hunter/best-iphone-airplay-apple-tv-party-games-no-controller.html';
+    const airplayGuideText = lang === 'en'
+        ? '2026 Guide: Best iPhone & AirPlay TV Party Games Without a Controller'
+        : '2026 Guide: Best iPhone & AirPlay TV Party Games (EN)';
+    const footerGuideText = lang === 'en' ? 'AirPlay TV Party Guide' : 'AirPlay TV Guide (EN)';
+    p2 = replaceAttrById(p2, 'airplayGuideLink', 'href', guideHref);
+    p2 = replaceByIdInner(p2, 'airplayGuideLabel', escHtml(airplayGuideText));
+    p2 = replaceAttrById(p2, 'footerGuide', 'href', guideHref);
+    p2 = replaceByIdInner(p2, 'footerGuide', escHtml(footerGuideText));
     p2 = replaceAttrById(p2, 'privacyLink', 'href', `/hunter/privacy.html?lang=${lang}`);
     p2 = replaceAttrById(p2, 'footerPrivacy', 'href', `/hunter/privacy.html?lang=${lang}`);
     p2 = replaceAttrById(p2, 'termsLink', 'href', `/hunter/terms.html?lang=${lang}`);
@@ -1009,6 +1018,7 @@ const clusters = [
     {
         priority: '0.95',
         changefreq: 'weekly',
+        lastmod: '2026-11-30',
         xDefault: 'https://meemaw.app/hunter/',
         alternates: [
             { hreflang: 'fr', loc: 'https://meemaw.app/hunter/' },
@@ -1019,6 +1029,16 @@ const clusters = [
             { hreflang: 'pt-BR', loc: 'https://meemaw.app/hunter/pt-br/' },
             { hreflang: 'ja', loc: 'https://meemaw.app/hunter/ja/' },
             { hreflang: 'ko', loc: 'https://meemaw.app/hunter/ko/' }
+        ]
+    },
+    {
+        priority: '0.9',
+        changefreq: 'monthly',
+        lastmod: '2026-11-30',
+        xDefault: 'https://meemaw.app/hunter/best-iphone-airplay-apple-tv-party-games-no-controller.html',
+        alternates: [
+            { hreflang: 'fr', loc: 'https://meemaw.app/hunter/meilleurs-jeux-iphone-airplay-apple-tv-famille-sans-manette.html' },
+            { hreflang: 'en', loc: 'https://meemaw.app/hunter/best-iphone-airplay-apple-tv-party-games-no-controller.html' }
         ]
     },
     {
@@ -1097,7 +1117,7 @@ for (const c of clusters) {
         }
         xmlEntries.push(`  <url>
     <loc>${item.loc}</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${c.lastmod || TODAY}</lastmod>
     <changefreq>${c.changefreq}</changefreq>
     <priority>${c.priority}</priority>
 ${linksBlock}${videoXml}
