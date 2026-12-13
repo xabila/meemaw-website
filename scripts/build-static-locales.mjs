@@ -37,7 +37,7 @@ function buildYtShortsHtml(d) {
         return `<figure class="yt-short-item">
                         <div class="yt-short-stage">
                             <button type="button" class="yt-short-btn" data-ytid="${escAttr(s.id)}" data-yttitle="${t}" aria-label="${lbl}">
-                                <img src="${tb}-360.webp" srcset="${tb}-360.webp 360w, ${tb}.webp 540w" sizes="(max-width: 760px) 224px, 300px" alt="${t}" width="540" height="960" loading="lazy" decoding="async">
+                                <img src="${tb}-360.webp" srcset="${tb}-360.webp 360w, ${tb}.webp 540w" sizes="(max-width: 920px) 224px, 265px" alt="${t}" width="540" height="960" loading="lazy" decoding="async">
                                 <span class="yt-play-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
                             </button>
                         </div>
@@ -177,6 +177,7 @@ const orthoAttrMap = {
         'alt="Meemaw et le sablier Temps d\'Écran Apple"': 'alt="Meemaw holding the Apple Screen Time hourglass"',
         'aria-label="Règles clés maîtrisées"': 'aria-label="Core French rules mastered"',
         'alt="Motus Orthographe Meemaw"': 'alt="French Spelling Motus by Meemaw"',
+        'alt="Pont de Mots Meemaw"': 'alt="French Word Bridge by Meemaw"',
         'alt="50 fiches de règles sans jargon"': 'alt="50 jargon-free French grammar sheets"',
         'alt="Progression d\'Apprenti à Maître"': 'alt="5 mastery ranks from Apprentice to Master"',
         'aria-label="Capture précédente"': 'aria-label="Previous screenshot"',
@@ -199,6 +200,7 @@ const orthoAttrMap = {
         'alt="Meemaw et le sablier Temps d\'Écran Apple"': 'alt="Meemaw con el reloj de arena Tiempo en Pantalla"',
         'aria-label="Règles clés maîtrisées"': 'aria-label="Reglas clave dominadas"',
         'alt="Motus Orthographe Meemaw"': 'alt="Motus Ortografía Francesa de Meemaw"',
+        'alt="Pont de Mots Meemaw"': 'alt="Puente de Palabras de Meemaw"',
         'alt="50 fiches de règles sans jargon"': 'alt="50 fichas de reglas sin jerga"',
         'alt="Progression d\'Apprenti à Maître"': 'alt="Progresión de Aprendiz a Maestro"',
         'aria-label="Capture précédente"': 'aria-label="Captura anterior"',
@@ -265,10 +267,10 @@ function buildOrthoJsonLd(lang, d) {
             {
                 '@type': 'SoftwareApplication',
                 name: isEn ? 'Learn French Spelling: Meemaw' : 'Ortografía francesa: Meemaw',
-                alternateName: ['Meemaw', 'Orthographe & Dictée : Meemaw', 'Learn French Spelling: Meemaw', 'Ortografía francesa: Meemaw', 'Meemaw French Motus'],
+                alternateName: ['Meemaw', 'Orthographe & Dictée : Meemaw', 'Learn French Spelling: Meemaw', 'Ortografía francesa: Meemaw', 'Meemaw French Motus', 'Meemaw Word Bridge'],
                 operatingSystem: 'iOS, iPadOS',
                 applicationCategory: 'EducationalApplication',
-                softwareVersion: '1.0.49',
+                softwareVersion: '1.0.50',
                 inLanguage: ['fr', 'en', 'es'],
                 url: pageUrl,
                 downloadUrl: oStore,
@@ -294,18 +296,20 @@ function buildOrthoJsonLd(lang, d) {
                     ? [
                         '1,837 studio 24 kHz French voice dictations read full-sentence then phrase-by-phrase with interactive Mini-Map',
                         'French Spelling Motus & 2-Round Turn-Based Duels: 1,000 curated 5-to-9-letter French words via Game Center or private rooms with English rule breakdowns',
+                        'French Word Bridge & Duels (1,250 verified chains): morph one French word into another 1 letter at a time in Solo, 1-Screen Duo, or 2-Round Turn-Based Duels (+1 penalty on misspelled words)',
                         '620 French Anagrams & Word-by-Word lexical spelling mode',
                         '50 jargon-free French grammar & agreement rule sheets explained in English, French, and Spanish',
-                        '9 game modes across 5 ranks with 1-tap mid-game difficulty switching',
+                        '10 game modes across 5 ranks with 1-tap mid-game difficulty switching',
                         'Apple Screen Time Parental Shield & 1-tap WhatsApp / iMessage / Game Center Duels',
                         '100% offline, zero ads, zero data collected, and Apple Family Sharing for up to 6 members'
                     ]
                     : [
                         '1.837 dictados en francés con voz de estudio a 24 kHz leídos frase entera y tramo a tramo con Mini-Mapa interactivo',
                         'Motus Ortografía y Duelos por Turnos a 2 Rondas: 1.000 palabras francesas en Game Center o sala privada con explicación en español',
+                        'Puente de Palabras y Duelos (1.250 cadenas verificadas): transforma una palabra francesa en otra cambiando 1 sola letra por turno en Solitario, Dúo en 1 pantalla o Duelo a 2 rondas',
                         '620 Anagramas en francés y modo Palabra por Palabra',
                         '50 fichas de gramática y ortografía francesa explicadas sin jerga en español, francés e inglés',
-                        '9 modos de juego en 5 niveles con cambio de dificultad en 1 toque en plena partida',
+                        '10 modos de juego en 5 niveles con cambio de dificultad en 1 toque en plena partida',
                         'Escudo Tiempo en Pantalla de Apple y duelos con amigos en Game Center, WhatsApp e iMessage',
                         '100 % sin conexión, cero anuncios, cero datos recopilados y En Familia de Apple para 6 personas'
                     ],
@@ -333,14 +337,14 @@ function buildOrthoJsonLd(lang, d) {
                 numberOfItems: 5,
                 itemListElement: isEn
                     ? [
-                        { '@type': 'ListItem', position: 1, name: 'Learn French Spelling: Meemaw — 1,837 24 kHz French voice dictations on Seyès paper, 1,000-word Spelling Motus & 2-round duels, 620 Anagrams, 50 rules explained in English, 9 game modes, 100% offline & Family Sharing', url: oStore },
+                        { '@type': 'ListItem', position: 1, name: 'Learn French Spelling: Meemaw — 1,837 24 kHz French voice dictations on Seyès paper, 1,000-word Spelling Motus, 1,250-chain French Word Bridge & 2-round duels, 620 Anagrams, 50 rules explained in English, 10 game modes, 100% offline & Family Sharing', url: oStore },
                         { '@type': 'ListItem', position: 2, name: 'Kwiziq / Lawless French — Detailed browser grammar quizzes (~$150+/yr, online-only)' },
                         { '@type': 'ListItem', position: 3, name: 'Projet Voltaire — Corporate French-only error-clicking drills (~$60/yr per user)' },
                         { '@type': 'ListItem', position: 4, name: 'Babbel — Beginner conversation lessons without dedicated word-by-word French dictation' },
                         { '@type': 'ListItem', position: 5, name: 'Duolingo (French) — Pre-spelled word bubbles without true dictation writing mastery' }
                     ]
                     : [
-                        { '@type': 'ListItem', position: 1, name: 'Ortografía francesa: Meemaw — 1.837 dictados en francés 24 kHz sobre cuaderno Seyès, Motus de 1.000 palabras y duelos a 2 rondas, 620 anagramas, 50 reglas explicadas en español, 9 juegos, 100 % sin conexión', url: oStore },
+                        { '@type': 'ListItem', position: 1, name: 'Ortografía francesa: Meemaw — 1.837 dictados en francés 24 kHz sobre cuaderno Seyès, Motus de 1.000 palabras, Puente de Palabras (1.250 cadenas y duelos a 2 rondas), 620 anagramas, 50 reglas explicadas en español, 10 juegos, 100 % sin conexión', url: oStore },
                         { '@type': 'ListItem', position: 2, name: 'Busuu / TV5MONDE — Comprensión general en línea sin dictado guiado sin conexión' },
                         { '@type': 'ListItem', position: 3, name: 'Projet Voltaire — Entrenamiento corporativo exclusivamente en francés' },
                         { '@type': 'ListItem', position: 4, name: 'Babbel — Diálogos básicos sin entrenamiento profundo de ortografía francesa' },
@@ -364,8 +368,8 @@ for (const lang of ['en', 'es']) {
     const d = ORTHO_I18N[lang];
     const canonicalUrl = `https://meemaw.app/${lang}/`;
     const keywords = lang === 'en'
-        ? 'learn French spelling app, French voice dictation iPhone, French Wordle Motus game, French word puzzle app, French grammar rules in English, DELF DALF dictation practice, AP French writing, Meemaw vs Duolingo French'
-        : 'aprender ortografía francesa, app dictado en francés iPhone, juego Motus palabras francés, gramática francesa explicada en español, preparar DELF DALF EOI francés, Meemaw vs Duolingo francés';
+        ? 'learn French spelling app, French voice dictation iPhone, French Wordle Motus game, French word ladder Word Bridge game, French word puzzle app, French grammar rules in English, DELF DALF dictation practice, AP French writing, Meemaw vs Duolingo French'
+        : 'aprender ortografía francesa, app dictado en francés iPhone, juego Motus palabras francés, puente de palabras francés, gramática francesa explicada en español, preparar DELF DALF EOI francés, Meemaw vs Duolingo francés';
 
     const head = updateHeadMeta(orthoHeadTop, {
         htmlLang: lang,

@@ -1612,7 +1612,7 @@
 
         /* Bottom YouTube Shorts Showcase (Zero-Cookie Facade) */
         .yt-showcase {
-            max-width: 1120px;
+            max-width: 1180px;
             margin: 0 auto 3.5rem;
             padding-top: 3.25rem;
             border-top: 1.5px solid rgba(232, 245, 239, 0.22);
@@ -1644,8 +1644,8 @@
 
         .yt-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.15rem;
         }
 
         .yt-short-item {
@@ -1972,7 +1972,7 @@
             }
         }
 
-        @media (max-width: 760px) {
+        @media (max-width: 920px) {
             .yt-grid {
                 grid-template-columns: none;
                 grid-auto-flow: column;
@@ -2257,57 +2257,57 @@
     <style>
         .nav-play-pill {
             display: inline-flex; align-items: center; gap: 0.38rem;
-            background: linear-gradient(180deg, #FFD13B 0%, #F5B818 100%);
-            color: #1A120B !important; font-family: 'Bricolage Grotesque', 'Bricolage Fallback', sans-serif;
+            background: var(--pop-gold);
+            color: #11211B !important; font-family: 'Bricolage Grotesque', 'Bricolage Fallback', sans-serif;
             font-weight: 800; font-size: 0.82rem; text-decoration: none;
-            padding: 0.44rem 0.78rem; border-radius: 10px; border: 2px solid #1A120B;
-            box-shadow: 0 2px 0 #B58100; white-space: nowrap;
-            transition: transform 140ms ease, filter 140ms ease;
+            padding: 0.44rem 0.78rem; border-radius: 12px; border: 2px solid #11211B;
+            white-space: nowrap;
+            transition: transform 160ms var(--ease-out-expo), background-color 160ms ease;
         }
-        .nav-play-pill:hover { transform: translateY(-1px); filter: brightness(1.04); }
+        .nav-play-pill:hover { transform: translateY(-1px); background: var(--pop-gold-hover); }
         .nav-play-dot {
-            width: 7px; height: 7px; border-radius: 50%; background: #15B858;
-            box-shadow: 0 0 0 2px rgba(26,18,11,0.25); flex-shrink: 0;
+            width: 7px; height: 7px; border-radius: 50%; background: #136B42;
+            flex-shrink: 0;
         }
         .playable-promo-shell { max-width: 1240px; margin: 1.75rem auto 0; padding: 0; }
         .playable-promo-card {
             display: flex; align-items: center; justify-content: space-between; gap: 1.15rem; flex-wrap: wrap;
-            background: linear-gradient(135deg, rgba(5, 34, 24, 0.94) 0%, rgba(14, 82, 60, 0.95) 100%);
-            border: 2.5px solid #FFD13B; border-radius: 18px; padding: 1rem 1.25rem;
+            background: var(--emerald-slate);
+            border: 2.5px solid #FFD13B; border-radius: 16px; padding: 1rem 1.25rem;
             box-shadow: 0 12px 28px rgba(3, 18, 12, 0.38);
         }
         .playable-promo-left { display: flex; align-items: center; gap: 0.95rem; flex: 1 1 420px; min-width: 0; }
         .mini-candy-demo { display: inline-flex; gap: 4px; flex-shrink: 0; }
         .mini-candy-key {
             width: 34px; height: 36px; border-radius: 8px; font-family: 'Bricolage Grotesque', sans-serif;
-            font-weight: 800; font-size: 0.98rem; display: inline-flex; align-items: center; justify-content: center;
-            color: #FFFFFF; border: 1.5px solid rgba(0,0,0,0.28);
+            font-weight: 800; font-size: 0.96rem; display: inline-flex; align-items: center; justify-content: center;
+            color: #FFFFFF; border: 1.5px solid #11211B;
         }
-        .mini-candy-key--g { background: linear-gradient(180deg, #23D66B, #13B554); box-shadow: 0 3px 0 #0A7D37; }
-        .mini-candy-key--o { background: linear-gradient(180deg, #FFA621, #EC8300); box-shadow: 0 3px 0 #A35500, inset 0 0 0 2px #FFF; }
-        .mini-candy-key--w { background: linear-gradient(180deg, #E3EFFF, #C8DFFF); color: #0D326E; box-shadow: 0 3px 0 #8EB3E8; }
+        .mini-candy-key--g { background: #136B42; color: #FFFFFF; }
+        .mini-candy-key--o { background: #FFD13B; color: #11211B; }
+        .mini-candy-key--w { background: #E9F6F0; color: #11211B; }
         .playable-promo-copy h3 {
             margin: 0 0 0.18rem; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800;
             font-size: 1.06rem; line-height: 1.22; color: #FFD13B;
         }
-        .playable-promo-copy p { margin: 0; font-size: 0.88rem; color: rgba(255,255,255,0.9); line-height: 1.38; }
+        .playable-promo-copy p { margin: 0; font-size: 0.88rem; color: var(--mint-cream); line-height: 1.38; }
         .playable-promo-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
         .btn-play-now-gold {
             display: inline-flex; align-items: center; gap: 0.42rem;
-            background: linear-gradient(180deg, #FFE062 0%, #F7B928 100%); color: #1A120B !important;
-            font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 0.9rem;
-            text-decoration: none; padding: 0.68rem 1.08rem; border-radius: 12px; border: 2px solid #1A120B;
-            box-shadow: 0 3px 0 #AD7A00; white-space: nowrap; transition: transform 140ms ease;
+            background: var(--pop-gold); color: #11211B !important;
+            font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 0.92rem;
+            text-decoration: none; padding: 0.68rem 1.08rem; border-radius: 12px; border: 2px solid #11211B;
+            white-space: nowrap; transition: transform 160ms var(--ease-out-expo), background-color 160ms ease;
         }
-        .btn-play-now-gold:hover { transform: translateY(-2px); }
+        .btn-play-now-gold:hover { transform: translateY(-2px); background: var(--pop-gold-hover); }
         .btn-play-sibling {
-            display: inline-flex; align-items: center; gap: 0.35rem;
-            background: rgba(255,255,255,0.12); color: #FFFFFF !important;
-            font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 0.84rem;
-            text-decoration: none; padding: 0.64rem 0.9rem; border-radius: 12px;
-            border: 1.5px solid rgba(255,255,255,0.3); white-space: nowrap;
+            display: inline-flex; align-items: center; gap: 0.38rem;
+            background: var(--emerald-rail); color: var(--mint-cream) !important;
+            font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 0.88rem;
+            text-decoration: none; padding: 0.64rem 0.92rem; border-radius: 12px;
+            border: 1.5px solid rgba(255, 209, 59, 0.45); white-space: nowrap;
         }
-        .btn-play-sibling:hover { border-color: #FFD13B; background: rgba(255,255,255,0.18); }
+        .btn-play-sibling:hover { border-color: #FFD13B; color: #FFD13B !important; }
         @media (max-width: 1400px) {
             .page-anchors a[href="#comparatif"],
             .page-anchors a[href="#famille"] { display: none; }
@@ -2385,7 +2385,7 @@
                             <span data-i18n="cta_preview">Ver partida real (26 s)</span>
                         </a>
                         <a href="/math/es/reto-calculo-mental/" class="btn-secondary" id="heroDailyGameBtn">
-                            <span aria-hidden="true">🧮</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
                             <span data-i18n="cta_daily_game">Jugar Mathus del Día (J-1)</span>
                         </a>
                     </div>
@@ -2474,10 +2474,10 @@
                     </div>
                     <div class="playable-promo-actions">
                         <a href="/math/es/reto-calculo-mental/" class="btn-play-now-gold" id="bannerDailyGameBtn">
-                            <span aria-hidden="true">🧮</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
                             <span data-i18n="banner_daily_cta">Jugar al Mathus ahora →</span>
                         </a>
-                        <a href="/es/juego-palabra-frances/" class="btn-play-sibling" id="bannerSiblingGameBtn" data-i18n="banner_sibling_cta">🟩 Probar Palabra en Francés</a>
+                        <a href="/es/juego-palabra-frances/" class="btn-play-sibling" id="bannerSiblingGameBtn" data-i18n="banner_sibling_cta">Probar Palabra en Francés</a>
                     </div>
                 </div>
             </div>
@@ -2870,35 +2870,44 @@
 
             <div class="yt-showcase" id="youtube" aria-labelledby="ytHeading">
                 <div class="yt-header">
-                    <h2 id="ytHeading" data-i18n="yt_title">Retos diarios de cálculo mental en YouTube</h2>
-                    <p data-i18n="yt_sub">Pon pausa antes del último intento y resuelve la ecuación de cabeza — cero cookies publicitarias antes de pulsar reproducir.</p>
+                    <h2 id="ytHeading" data-i18n="yt_title">Duelos de Cálculo Mental y Retos Mathus en YouTube</h2>
+                    <p data-i18n="yt_sub">Mira a la Abuela de 1951 retar a un ingeniero con « = 44 », el secreto del 15 % de cabeza o los Duelos 24 — cero cookies publicitarias antes de pulsar reproducir.</p>
                 </div>
                 <div class="yt-grid" id="ytShortsGrid"><figure class="yt-short-item">
                         <div class="yt-short-stage">
+                            <button type="button" class="yt-short-btn" data-ytid="B7hueWjdJa4" data-yttitle="Abuela (1951) vs Ingeniero: ¿Resuelves « = 44 » en 3 intentos?" aria-label="Reproducir vídeo : Abuela (1951) vs Ingeniero: ¿Resuelves « = 44 » en 3 intentos?">
+                                <img src="/math/assets/youtube/B7hueWjdJa4-360.webp" srcset="/math/assets/youtube/B7hueWjdJa4-360.webp 360w, /math/assets/youtube/B7hueWjdJa4.webp 540w" sizes="(max-width: 920px) 224px, 265px" alt="Abuela (1951) vs Ingeniero: ¿Resuelves « = 44 » en 3 intentos?" width="540" height="960" loading="lazy" decoding="async">
+                                <span class="yt-play-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                            </button>
+                        </div>
+                        <figcaption>Abuela (1951) vs Ingeniero: ¿Resuelves « = 44 » en 3 intentos?</figcaption>
+                    </figure>
+                    <figure class="yt-short-item">
+                        <div class="yt-short-stage">
+                            <button type="button" class="yt-short-btn" data-ytid="BOs9OU6pQ0s" data-yttitle="¿Sacas la calculadora para un 15 %? ¡El secreto de 1951!" aria-label="Reproducir vídeo : ¿Sacas la calculadora para un 15 %? ¡El secreto de 1951!">
+                                <img src="/math/assets/youtube/BOs9OU6pQ0s-360.webp" srcset="/math/assets/youtube/BOs9OU6pQ0s-360.webp 360w, /math/assets/youtube/BOs9OU6pQ0s.webp 540w" sizes="(max-width: 920px) 224px, 265px" alt="¿Sacas la calculadora para un 15 %? ¡El secreto de 1951!" width="540" height="960" loading="lazy" decoding="async">
+                                <span class="yt-play-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                            </button>
+                        </div>
+                        <figcaption>¿Sacas la calculadora para un 15 %? ¡El secreto de 1951!</figcaption>
+                    </figure>
+                    <figure class="yt-short-item">
+                        <div class="yt-short-stage">
+                            <button type="button" class="yt-short-btn" data-ytid="eiLl3TnIhcQ" data-yttitle="Duelo 24 (5·5·6·6): Abuela de 78 años (4,8 s) vs Chloé" aria-label="Reproducir vídeo : Duelo 24 (5·5·6·6): Abuela de 78 años (4,8 s) vs Chloé">
+                                <img src="/math/assets/youtube/eiLl3TnIhcQ-360.webp" srcset="/math/assets/youtube/eiLl3TnIhcQ-360.webp 360w, /math/assets/youtube/eiLl3TnIhcQ.webp 540w" sizes="(max-width: 920px) 224px, 265px" alt="Duelo 24 (5·5·6·6): Abuela de 78 años (4,8 s) vs Chloé" width="540" height="960" loading="lazy" decoding="async">
+                                <span class="yt-play-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                            </button>
+                        </div>
+                        <figcaption>Duelo 24 (5·5·6·6): Abuela de 78 años (4,8 s) vs Chloé</figcaption>
+                    </figure>
+                    <figure class="yt-short-item">
+                        <div class="yt-short-stage">
                             <button type="button" class="yt-short-btn" data-ytid="iuWrJMTCRWA" data-yttitle="Objetivo = 19 — El 90 % duda con la jerarquía de operaciones" aria-label="Reproducir vídeo : Objetivo = 19 — El 90 % duda con la jerarquía de operaciones">
-                                <img src="/math/assets/youtube/iuWrJMTCRWA-360.webp" srcset="/math/assets/youtube/iuWrJMTCRWA-360.webp 360w, /math/assets/youtube/iuWrJMTCRWA.webp 540w" sizes="(max-width: 760px) 224px, 300px" alt="Objetivo = 19 — El 90 % duda con la jerarquía de operaciones" width="540" height="960" loading="lazy" decoding="async">
+                                <img src="/math/assets/youtube/iuWrJMTCRWA-360.webp" srcset="/math/assets/youtube/iuWrJMTCRWA-360.webp 360w, /math/assets/youtube/iuWrJMTCRWA.webp 540w" sizes="(max-width: 920px) 224px, 265px" alt="Objetivo = 19 — El 90 % duda con la jerarquía de operaciones" width="540" height="960" loading="lazy" decoding="async">
                                 <span class="yt-play-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
                             </button>
                         </div>
                         <figcaption>Objetivo = 19 — El 90 % duda con la jerarquía de operaciones</figcaption>
-                    </figure>
-                    <figure class="yt-short-item">
-                        <div class="yt-short-stage">
-                            <button type="button" class="yt-short-btn" data-ytid="bXxfFILdwR8" data-yttitle="Objetivo = 49 — Pon pausa antes del último intento" aria-label="Reproducir vídeo : Objetivo = 49 — Pon pausa antes del último intento">
-                                <img src="/math/assets/youtube/bXxfFILdwR8-360.webp" srcset="/math/assets/youtube/bXxfFILdwR8-360.webp 360w, /math/assets/youtube/bXxfFILdwR8.webp 540w" sizes="(max-width: 760px) 224px, 300px" alt="Objetivo = 49 — Pon pausa antes del último intento" width="540" height="960" loading="lazy" decoding="async">
-                                <span class="yt-play-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                            </button>
-                        </div>
-                        <figcaption>Objetivo = 49 — Pon pausa antes del último intento</figcaption>
-                    </figure>
-                    <figure class="yt-short-item">
-                        <div class="yt-short-stage">
-                            <button type="button" class="yt-short-btn" data-ytid="a0HHtyYZjO4" data-yttitle="Objetivo = 65 — Ecuación de 6 fichas sin calculadora" aria-label="Reproducir vídeo : Objetivo = 65 — Ecuación de 6 fichas sin calculadora">
-                                <img src="/math/assets/youtube/a0HHtyYZjO4-360.webp" srcset="/math/assets/youtube/a0HHtyYZjO4-360.webp 360w, /math/assets/youtube/a0HHtyYZjO4.webp 540w" sizes="(max-width: 760px) 224px, 300px" alt="Objetivo = 65 — Ecuación de 6 fichas sin calculadora" width="540" height="960" loading="lazy" decoding="async">
-                                <span class="yt-play-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                            </button>
-                        </div>
-                        <figcaption>Objetivo = 65 — Ecuación de 6 fichas sin calculadora</figcaption>
                     </figure></div>
                 <div class="yt-channel-row">
                     <a href="https://www.youtube.com/@Meemaw-Math/shorts" id="ytChannelLink" class="yt-channel-link" target="_blank" rel="noopener noreferrer">
@@ -2980,7 +2989,7 @@
                 banner_daily_title: "Testez-vous sans calculatrice dans le navigateur : Mathus du Jour (J-1) sur pavé mécanique 2.5D",
                 banner_daily_sub: "Trouvez l’équation secrète en 6 essais (zéro pub, fiche PDF incluse) · Grille d’aujourd’hui en exclusivité sur l’app iOS.",
                 banner_daily_cta: "Jouer au Mathus maintenant →",
-                banner_sibling_cta: "🟩 Essayer aussi le Mot du Jour",
+                banner_sibling_cta: "Essayer aussi le Mot du Jour",
                 video_quote: "« Zéro mise en scène : voyez comment on perce l’équation secrète du Mathus et les 13 raccourcis du Dojo en moins d’une demi-minute. »",
                 video_title: "26 secondes de vrai calcul mental en jeu.",
                 video_lead: "Sans calculatrice ni QCM passif : percez l’équation secrète du Mathus en 6 essais, décomposez 15 % ou 100 − 37 en 2 étapes dans le Dojo, et dérouillez votre Âge Cérébral au pavé auto-validant.",
@@ -2992,15 +3001,16 @@
                 video_file: "/math/assets/videos/trailer-fr.mp4",
                 video_poster: "/math/assets/videos/poster-fr.webp",
                 video_poster_alt: "Capture vidéo en jeu de Meemaw Math montrant le défi Mathus en 6 essais, le Dojo des 13 astuces et le Calcul Flash DS",
-                yt_title: "Défis Mathus du jour sur YouTube",
-                yt_sub: "Mettez pause avant le dernier essai et trouvez l’équation exacte de tête — zéro cookie publicitaire avant votre clic.",
-                yt_channel_cta: "Voir tous les défis sur notre chaîne YouTube @meemaw-xl",
+                yt_title: "Duels Calcul Mental & Défis Mathus sur YouTube",
+                yt_sub: "Regardez Mamie défier un ingénieur sur « = 44 », l’astuce des 15 % de tête ou nos Défis 24 — zéro cookie publicitaire chargé avant votre clic.",
+                yt_channel_cta: "Voir tous nos Shorts sur la chaîne YouTube @meemaw-xl",
                 yt_channel_url: "https://www.youtube.com/@meemaw-xl/shorts",
                 yt_play_prefix: "Lire la vidéo",
                 yt_shorts: [
-                    { id: "A-dqP_EDh6Y", thumbBase: "/math/assets/youtube/A-dqP_EDh6Y", title: "Mathus n°20 — Quelle équation donne 65 en 6 essais ?" },
-                    { id: "6ixXk-MxDos", thumbBase: "/math/assets/youtube/6ixXk-MxDos", title: "Mathus n°21 — Trouver le calcul = 31 sans calculatrice" },
-                    { id: "VV7Fe6n3FKA", thumbBase: "/math/assets/youtube/VV7Fe6n3FKA", title: "Mathus n°23 — 90 % hésitent sur cette priorité = 19" }
+                    { id: "yQzOcz5Ud-w", thumbBase: "/math/assets/youtube/yQzOcz5Ud-w", title: "Mamie (1951) vs Ingénieur : trouver « = 44 » en 3 essais ?" },
+                    { id: "abNwD8S8myM", thumbBase: "/math/assets/youtube/abNwD8S8myM", title: "Tu sors ta calculatrice pour 15 % ? Le secret de 1951 !" },
+                    { id: "HEFs_b3skMY", thumbBase: "/math/assets/youtube/HEFs_b3skMY", title: "Défi 24 (5·5·6·6) : Certif’ 1951 vs Chloé en 4,8 s !" },
+                    { id: "Avq_sObjpNA", thumbBase: "/math/assets/youtube/Avq_sObjpNA", title: "Mathus sans calculatrice : 90 % ratent ce calcul « = 25 »" }
                 ],
                 proof_1: "Note 4,9 ★ (94 avis)\u00A0· 13 secrets en 2 étapes\u00A0· Mathus, Âge Cérébral & QI",
                 proof_2: "100\u00A0% hors-ligne\u00A0· Zéro publicité\u00A0· Partage Familial Apple (jusqu’à 6)",
@@ -3166,7 +3176,7 @@
                 banner_daily_title: "Test your mental math right now in the browser: Yesterday’s Mathus Equation on a 2.5D keypad",
                 banner_daily_sub: "Crack the hidden equation in 6 tries (zero ads + printable PDF) · Today’s live grid is iOS-app exclusive.",
                 banner_daily_cta: "Play Daily Mathus Now →",
-                banner_sibling_cta: "🟩 Try French Word Game too",
+                banner_sibling_cta: "Try French Word Game too",
                 video_quote: "« No staged slides: watch how you crack the 6-try Mathus equation and master 2-step Dojo shortcuts in under half a minute. »",
                 video_title: "26 seconds of real mental math gameplay.",
                 video_lead: "No calculator and no passive multiple choice: crack the 6-try Mathus equation, break down 15% or 100 − 37 in 2 visual steps inside the Dojo, and sharpen your Brain Age on an auto-validating keypad.",
@@ -3178,15 +3188,16 @@
                 video_file: "/math/assets/videos/trailer-en.mp4",
                 video_poster: "/math/assets/videos/poster-en.webp",
                 video_poster_alt: "In-game iPhone video of Meemaw Math showing the 6-try Mathus equation puzzle, the 13-Secret Dojo, and Speed Mental Brain Age",
-                yt_title: "Daily Mental Math Challenges on YouTube",
-                yt_sub: "Pause before the final try and solve the 6-tile equation in your head—zero tracking cookies loaded until you press play.",
+                yt_title: "Mental Math Duels & Daily Mathus Shorts on YouTube",
+                yt_sub: "Watch 1951 Grandma face off against an engineer on “= 44”, master 15% off in your head, or try our Make 24 duels—zero tracking cookies loaded until you press play.",
                 yt_channel_cta: "Watch all mental math Shorts on YouTube @Meemaw-Math",
                 yt_channel_url: "https://www.youtube.com/@Meemaw-Math/shorts",
                 yt_play_prefix: "Play video",
                 yt_shorts: [
-                    { id: "iuWrJMTCRWA", thumbBase: "/math/assets/youtube/iuWrJMTCRWA", title: "Target = 19 — 90% hesitate on order of operations" },
-                    { id: "bXxfFILdwR8", thumbBase: "/math/assets/youtube/bXxfFILdwR8", title: "Target = 49 — Pause before the final try" },
-                    { id: "a0HHtyYZjO4", thumbBase: "/math/assets/youtube/a0HHtyYZjO4", title: "Target = 65 — Solve the 6-tile equation with no calculator" }
+                    { id: "ol1WqCO3ybc", thumbBase: "/math/assets/youtube/ol1WqCO3ybc", title: "1951 Grandma vs 24yo Engineer: Crack “= 44” in 3 Tries?" },
+                    { id: "xsNkNIMVnmQ", thumbBase: "/math/assets/youtube/xsNkNIMVnmQ", title: "Still Using a Calculator for 15% Off? The 1951 Secret!" },
+                    { id: "eiLl3TnIhcQ", thumbBase: "/math/assets/youtube/eiLl3TnIhcQ", title: "Make 24 From 5·5·6·6: 78yo Grandma (4.8s) vs Chloe!" },
+                    { id: "8P04NFnUrRs", thumbBase: "/math/assets/youtube/8P04NFnUrRs", title: "Daily Mathus — 5th-Grade Math Trap Hidden in “= 73”" }
                 ],
                 proof_1: "4.9 ★ App Store (94 ratings)\u00A0· 13 two-step secrets\u00A0· Mathus, Brain Age & IQ",
                 proof_2: "100% offline\u00A0· Zero ads\u00A0· Apple Family Sharing (up to 6 members)",
@@ -3352,7 +3363,7 @@
                 banner_daily_title: "Ponte a prueba sin calculadora en el navegador: Ecuación Secreta Mathus (J-1) en teclado 2.5D",
                 banner_daily_sub: "Descubre el cálculo exacto en 6 intentos (sin anuncios + ficha PDF) · El reto de hoy es exclusivo de la app iOS.",
                 banner_daily_cta: "Jugar al Mathus ahora →",
-                banner_sibling_cta: "🟩 Probar Palabra en Francés",
+                banner_sibling_cta: "Probar Palabra en Francés",
                 video_quote: "« Sin diapositivas trucadas: mira cómo resuelves la ecuación secreta del Mathus y los 13 atajos del Dojo en menos de medio minuto. »",
                 video_title: "26 segundos de cálculo mental real en juego.",
                 video_lead: "Sin calculadora ni test pasivos: descubre la ecuación oculta del Mathus en 6 intentos, domina el 15 % o 100 − 37 en 2 pasos visuales en el Dojo y entrena tu Edad Cerebral con validación instantánea.",
@@ -3364,15 +3375,16 @@
                 video_file: "/math/assets/videos/trailer-es.mp4",
                 video_poster: "/math/assets/videos/poster-es.webp",
                 video_poster_alt: "Captura de vídeo en juego de Meemaw Mates mostrando el reto Mathus en 6 intentos, el Dojo de los 13 secretos y Cálculo Flash DS",
-                yt_title: "Retos diarios de cálculo mental en YouTube",
-                yt_sub: "Pon pausa antes del último intento y resuelve la ecuación de cabeza — cero cookies publicitarias antes de pulsar reproducir.",
+                yt_title: "Duelos de Cálculo Mental y Retos Mathus en YouTube",
+                yt_sub: "Mira a la Abuela de 1951 retar a un ingeniero con « = 44 », el secreto del 15 % de cabeza o los Duelos 24 — cero cookies publicitarias antes de pulsar reproducir.",
                 yt_channel_cta: "Ver todos los retos de cálculo en YouTube @Meemaw-Math",
                 yt_channel_url: "https://www.youtube.com/@Meemaw-Math/shorts",
                 yt_play_prefix: "Reproducir vídeo",
                 yt_shorts: [
-                    { id: "iuWrJMTCRWA", thumbBase: "/math/assets/youtube/iuWrJMTCRWA", title: "Objetivo = 19 — El 90 % duda con la jerarquía de operaciones" },
-                    { id: "bXxfFILdwR8", thumbBase: "/math/assets/youtube/bXxfFILdwR8", title: "Objetivo = 49 — Pon pausa antes del último intento" },
-                    { id: "a0HHtyYZjO4", thumbBase: "/math/assets/youtube/a0HHtyYZjO4", title: "Objetivo = 65 — Ecuación de 6 fichas sin calculadora" }
+                    { id: "B7hueWjdJa4", thumbBase: "/math/assets/youtube/B7hueWjdJa4", title: "Abuela (1951) vs Ingeniero: ¿Resuelves « = 44 » en 3 intentos?" },
+                    { id: "BOs9OU6pQ0s", thumbBase: "/math/assets/youtube/BOs9OU6pQ0s", title: "¿Sacas la calculadora para un 15 %? ¡El secreto de 1951!" },
+                    { id: "eiLl3TnIhcQ", thumbBase: "/math/assets/youtube/eiLl3TnIhcQ", title: "Duelo 24 (5·5·6·6): Abuela de 78 años (4,8 s) vs Chloé" },
+                    { id: "iuWrJMTCRWA", thumbBase: "/math/assets/youtube/iuWrJMTCRWA", title: "Objetivo = 19 — El 90 % duda con la jerarquía de operaciones" }
                 ],
                 proof_1: "Nota 4,9 ★ (94 reseñas)\u00A0· 13 secretos en 2 pasos\u00A0· Mathus, Edad Cerebral y CI",
                 proof_2: "100\u00A0% sin conexión\u00A0· Cero anuncios\u00A0· En Familia de Apple (hasta 6)",
@@ -3607,7 +3619,7 @@
             ytGridEl.innerHTML = dict.yt_shorts.map(function (s) {
                 const t = escHtmlClient(s.title);
                 const lbl = escHtmlClient(prefix + ' : ' + s.title);
-                return '<figure class="yt-short-item"><div class="yt-short-stage"><button type="button" class="yt-short-btn" data-ytid="' + escHtmlClient(s.id) + '" data-yttitle="' + t + '" aria-label="' + lbl + '"><img src="' + escHtmlClient(s.thumbBase) + '-360.webp" srcset="' + escHtmlClient(s.thumbBase) + '-360.webp 360w, ' + escHtmlClient(s.thumbBase) + '.webp 540w" sizes="(max-width: 760px) 224px, 300px" alt="' + t + '" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div><figcaption>' + t + '</figcaption></figure>';
+                return '<figure class="yt-short-item"><div class="yt-short-stage"><button type="button" class="yt-short-btn" data-ytid="' + escHtmlClient(s.id) + '" data-yttitle="' + t + '" aria-label="' + lbl + '"><img src="' + escHtmlClient(s.thumbBase) + '-360.webp" srcset="' + escHtmlClient(s.thumbBase) + '-360.webp 360w, ' + escHtmlClient(s.thumbBase) + '.webp 540w" sizes="(max-width: 920px) 224px, 265px" alt="' + t + '" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div><figcaption>' + t + '</figcaption></figure>';
             }).join('');
             const chLink = document.getElementById('ytChannelLink');
             if (chLink && dict.yt_channel_url) chLink.href = dict.yt_channel_url;

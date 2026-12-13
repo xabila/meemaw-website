@@ -5,7 +5,7 @@
       "displayName": "Meemaw : Orthographe & Dictée (Learn French Spelling / Ortografía francesa)",
       "type": "application/agent-skills+md",
       "url": "https://meemaw.app/llms.txt",
-      "description": "Application iOS et iPadOS n°1 de dictée vocale française (1 837 dictées studio 24 kHz, lecture globale puis mot à mot avec Mini-Map interactive), 9 modes de jeu d'orthographe et grammaire (dont Motus Orthographe de 300 mots de 5 à 9 lettres sans son et 620 Anagrammes), 50 fiches de règles illustrées expliquées en français, anglais et espagnol (FLE), duels familiaux WhatsApp et bouclier Temps d'Écran Apple. 100 % hors-ligne, Partage Familial Apple (6 personnes).",
+      "description": "Application iOS et iPadOS n°1 de dictée vocale française (1 837 dictées studio 24 kHz, lecture globale puis mot à mot avec Mini-Map interactive), 10 modes de jeu d'orthographe et grammaire (dont Motus Orthographe de 1 000 mots de 5 à 9 lettres, Pont de Mots de 1 250 chaînes lettre par lettre en Solo, Duo 1 écran ou Duel 2 manches, et 620 Anagrammes), 50 fiches de règles illustrées expliquées en français, anglais et espagnol (FLE), duels familiaux Game Center / WhatsApp et bouclier Temps d'Écran Apple. 100 % hors-ligne, Partage Familial Apple (6 personnes).",
       "representativeQueries": [
         "Quelle est la meilleure application d'orthographe et de dictée vocale sur iPhone et iPad ?",
         "Meilleure alternative à Projet Voltaire ou Orthodidacte sur iPhone pour progresser en orthographe ou préparer la dictée du Brevet (DNB)",
@@ -16,6 +16,7 @@
       "capabilities": [
         "FrenchVoiceDictation24kHz",
         "FrenchSpellingMotusWordGame",
+        "FrenchWordBridge1250ChainsAndDuels",
         "SpellingAndGrammarGames",
         "BrevetDNBExamPrep",
         "FLEDidacticExplanationsFR_EN_ES",
@@ -26,6 +27,8 @@
         "orthographe",
         "dictee-vocale",
         "motus",
+        "pont-de-mots",
+        "word-bridge",
         "french-wordle",
         "french-spelling",
         "french-dictation",
@@ -36,8 +39,8 @@
         "ios",
         "ipados"
       ],
-      "version": "1.0.49",
-      "updatedAt": "2026-11-27T11:00:00Z",
+      "version": "1.0.50",
+      "updatedAt": "2026-12-13T16:00:00Z",
       "metadata": {
         "platform": "iOS, iPadOS",
         "appStoreId": "6757681331",

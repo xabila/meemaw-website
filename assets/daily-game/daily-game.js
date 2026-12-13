@@ -1981,6 +1981,37 @@
     });
   });
 
+  // Zero-cookie YouTube Shorts click-to-play facade
+  const ytGridEl = document.getElementById("ytShortsGrid");
+  if (ytGridEl) {
+    ytGridEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".yt-short-btn");
+      if (!btn) return;
+      const ytid = btn.getAttribute("data-ytid");
+      const yttitle = btn.getAttribute("data-yttitle") || "Meemaw YouTube Short";
+      const stage = btn.closest(".yt-short-stage");
+      if (!ytid || !stage) return;
+      ytGridEl.querySelectorAll(".yt-short-stage[data-playing='1']").forEach((activeStage) => {
+        if (activeStage.dataset.facade) {
+          activeStage.innerHTML = activeStage.dataset.facade;
+        }
+        delete activeStage.dataset.playing;
+      });
+      stage.dataset.facade = stage.innerHTML;
+      stage.dataset.playing = "1";
+      const ifr = document.createElement("iframe");
+      ifr.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
+        ytid
+      )}?rel=0&autoplay=1&playsinline=1`;
+      ifr.title = yttitle;
+      ifr.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      ifr.referrerPolicy = "strict-origin-when-cross-origin";
+      ifr.allowFullscreen = true;
+      stage.replaceChildren(ifr);
+    });
+  }
+
   // ─── Puzzle Loader ───
 
   async function fetchPuzzleMeta(offset) {
