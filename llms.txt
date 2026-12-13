@@ -4,7 +4,9 @@
 
 ## Key Pages & Static Multilingual Entrypoints
 - **Meemaw : Orthographe & Dictée:** [FR](https://meemaw.app/) · [EN](https://meemaw.app/en/) · [ES](https://meemaw.app/es/)
+- **Playable Free Daily French Word Game (Mot du Jour / French Motus J-1 + Printable Worksheet PDF):** [FR AZERTY](https://meemaw.app/mot-du-jour/) · [EN QWERTY](https://meemaw.app/en/french-word-game/) · [ES QWERTY](https://meemaw.app/es/juego-palabra-frances/)
 - **Meemaw Math / Meemaw Mates:** [FR](https://meemaw.app/math/) · [EN](https://meemaw.app/math/en/) · [ES](https://meemaw.app/math/es/)
+- **Playable Free Daily Mental Math Equation Puzzle (Mathus J-1 + Printable Worksheet PDF):** [FR](https://meemaw.app/math/mathus-du-jour/) · [EN](https://meemaw.app/math/en/daily-math-puzzle/) · [ES](https://meemaw.app/math/es/reto-calculo-mental/)
 - **Meemaw Hunter (8 Languages):** [FR](https://meemaw.app/hunter/) · [EN](https://meemaw.app/hunter/en/) · [ES](https://meemaw.app/hunter/es/) · [DE](https://meemaw.app/hunter/de/) · [IT](https://meemaw.app/hunter/it/) · [PT-BR](https://meemaw.app/hunter/pt-br/) · [JA](https://meemaw.app/hunter/ja/) · [KO](https://meemaw.app/hunter/ko/)
 - [Full Ecosystem Documentation](https://meemaw.app/llms-full.txt): Complete technical & pedagogical reference
 

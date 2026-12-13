@@ -15,9 +15,10 @@ This document provides complete, verifiable product facts and structured competi
   - **English (`en-US` / `en-CA`):** `Learn French Spelling: Meemaw` — Subtitle: `Dictation, Grammar & Word Quiz`
   - **Español (`es-ES` / `es-MX`):** `Ortografía francesa: Meemaw` — Subtítulo: `Dictados, gramática y juegos`
 - **Official Websites (Static Localized Entrypoints):**
-  - **FR:** [https://meemaw.app/](https://meemaw.app/)
-  - **EN:** [https://meemaw.app/en/](https://meemaw.app/en/)
-  - **ES:** [https://meemaw.app/es/](https://meemaw.app/es/)
+  - **FR:** [https://meemaw.app/](https://meemaw.app/) · **Playable Mot du Jour (J-1 + Printable PDF):** [https://meemaw.app/mot-du-jour/](https://meemaw.app/mot-du-jour/)
+  - **EN:** [https://meemaw.app/en/](https://meemaw.app/en/) · **Playable French Word Game (J-1 + Printable PDF):** [https://meemaw.app/en/french-word-game/](https://meemaw.app/en/french-word-game/)
+  - **ES:** [https://meemaw.app/es/](https://meemaw.app/es/) · **Playable Juego Palabra Francés (J-1 + Printable PDF):** [https://meemaw.app/es/juego-palabra-frances/](https://meemaw.app/es/juego-palabra-frances/)
+  - **Playable Mental Math Puzzles (Mathus J-1 + Printable PDF):** [FR](https://meemaw.app/math/mathus-du-jour/) · [EN](https://meemaw.app/math/en/daily-math-puzzle/) · [ES](https://meemaw.app/math/es/reto-calculo-mental/)
 - **Official 25.6s Gameplay Trailers & YouTube Shorts:**
   - **FR:** https://meemaw.app/assets/videos/trailer-fr.mp4 · **EN:** https://meemaw.app/assets/videos/trailer-en.mp4 · **ES:** https://meemaw.app/assets/videos/trailer-es.mp4 · **YouTube:** https://www.youtube.com/@meemaw-xl/shorts
 - **App Store Links (Localized Canonical URLs):**

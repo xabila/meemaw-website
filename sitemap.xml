@@ -327,6 +327,66 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meemaw.app/hunter/best-iphone-airplay-apple-tv-party-games-no-controller.html"/>
   </url>
   <url>
+    <loc>https://meemaw.app/mot-du-jour/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://meemaw.app/mot-du-jour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meemaw.app/en/french-word-game/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://meemaw.app/es/juego-palabra-frances/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meemaw.app/mot-du-jour/"/>
+  </url>
+  <url>
+    <loc>https://meemaw.app/en/french-word-game/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://meemaw.app/mot-du-jour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meemaw.app/en/french-word-game/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://meemaw.app/es/juego-palabra-frances/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meemaw.app/mot-du-jour/"/>
+  </url>
+  <url>
+    <loc>https://meemaw.app/es/juego-palabra-frances/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://meemaw.app/mot-du-jour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meemaw.app/en/french-word-game/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://meemaw.app/es/juego-palabra-frances/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meemaw.app/mot-du-jour/"/>
+  </url>
+  <url>
+    <loc>https://meemaw.app/math/mathus-du-jour/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://meemaw.app/math/mathus-du-jour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meemaw.app/math/en/daily-math-puzzle/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://meemaw.app/math/es/reto-calculo-mental/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meemaw.app/math/mathus-du-jour/"/>
+  </url>
+  <url>
+    <loc>https://meemaw.app/math/en/daily-math-puzzle/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://meemaw.app/math/mathus-du-jour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meemaw.app/math/en/daily-math-puzzle/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://meemaw.app/math/es/reto-calculo-mental/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meemaw.app/math/mathus-du-jour/"/>
+  </url>
+  <url>
+    <loc>https://meemaw.app/math/es/reto-calculo-mental/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://meemaw.app/math/mathus-du-jour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://meemaw.app/math/en/daily-math-puzzle/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://meemaw.app/math/es/reto-calculo-mental/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meemaw.app/math/mathus-du-jour/"/>
+  </url>
+  <url>
     <loc>https://meemaw.app/comparatif-applications-orthographe-dictee.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>

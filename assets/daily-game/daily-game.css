@@ -1,0 +1,2286 @@
+/* ==========================================================================
+   Meemaw & Meemaw Math — Playable J-1..J-3 Daily Web Games
+   2.5D Tactile Mechanical Candy Keyboard + Architectural Suite System
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Helvetica Neue Bold'), local('Helvetica-Bold'), local('Arial Bold'), local('Arial');
+  font-weight: 200 800;
+  size-adjust: 102.41%;
+  ascent-override: 90.81%;
+  descent-override: 26.36%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Helvetica Neue'), local('Helvetica'), local('Arial');
+  font-weight: 400 900;
+  size-adjust: 102.53%;
+  ascent-override: 98.60%;
+  descent-override: 34.43%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/hunter/fonts/bricolage-grotesque-latin-ext.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/hunter/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('/hunter/fonts/nunito-latin-ext.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('/hunter/fonts/nunito-latin.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font-display: 'Bricolage Grotesque', 'Bricolage Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Nunito', 'Nunito Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Default: Meemaw Atelier Cahier Seyès & Royal Sapphire (DESIGN.md tokens) */
+  --stage-glow: #124084;
+  --stage-poche: #0B3068;
+  --stage-slate: #072048;
+  --stage-rail: #124084;
+  --stage-card-bg: rgba(7, 32, 72, 0.72);
+  --stage-card-border: rgba(234, 242, 255, 0.26);
+  --stage-tint: #EBF2FC;
+  --ink-brand: #0E1B31;
+  --socket-bg: #E7EEF9;
+  --socket-border: #C5D4EC;
+  --socket-active-border: #8FB0E0;
+
+  /* Suite Shared Tokens */
+  --pop-gold: #FFD13B;
+  --pop-gold-hover: #FFE06B;
+  --pop-gold-deep: #C89200;
+  --ink: #1A120B;
+  --ink-secondary: #483626;
+  --crisp-paper: #FFFFFF;
+  --paper-stone: #F3F0EA;
+  --chili-red: #C93B2B;
+
+  /* 2.5D Mechanical Candy Keyboard Tokens (@mariatwice_ aesthetic) */
+  --tray-top: #FCF8F3;
+  --tray-bottom: #EAE0D6;
+  --tray-wall: #C2B2A4;
+  --key-face-top: #FFFFFF;
+  --key-face-bottom: #EFEAFA;
+  --key-border: #D7CEEE;
+  --key-wall: #B9AAD9;
+  --key-ink: #22183C;
+
+  /* Semantic Candy Tile & Keycap States */
+  --candy-green-top: #23D66B;
+  --candy-green-bot: #13B554;
+  --candy-green-wall: #0A7D37;
+  --candy-amber-top: #FFA621;
+  --candy-amber-bot: #EC8300;
+  --candy-amber-wall: #A35500;
+  --candy-op-top: #E3EFFF;
+  --candy-op-bot: #C8DFFF;
+  --candy-op-wall: #8EB3E8;
+  --candy-op-ink: #0D326E;
+
+  --radius-surface: 16px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+}
+
+body[data-theme="math"] {
+  /* Meemaw Math Atelier Petits Carreaux & Deep Emerald (DESIGN.md tokens) */
+  --stage-glow: #105A43;
+  --stage-poche: #0B4634;
+  --stage-slate: #073124;
+  --stage-rail: #105A43;
+  --stage-card-bg: rgba(7, 49, 36, 0.72);
+  --stage-card-border: rgba(233, 246, 240, 0.26);
+  --stage-tint: #E9F6F0;
+  --ink-brand: #11211B;
+  --socket-bg: #E4F1EC;
+  --socket-border: #BDD8CD;
+  --socket-active-border: #82BDA7;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--pop-gold-deep) var(--stage-slate);
+  scrollbar-width: thin;
+}
+
+::selection {
+  background: var(--pop-gold);
+  color: var(--ink);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--stage-slate);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+body:focus {
+  outline: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Adaptive Focus Ring Rule (DESIGN.md) */
+.stage-chapter :focus-visible,
+.masthead :focus-visible,
+.site-footer :focus-visible {
+  outline: 3px solid var(--pop-gold);
+  outline-offset: 2px;
+}
+
+.gold-chapter :focus-visible,
+.paper-chapter :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ─── Sticky Suite Masthead ─── */
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--stage-slate);
+  border-bottom: 2.5px solid rgba(255, 209, 59, 0.35);
+}
+
+.masthead-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.62rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: nowrap;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.58rem;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.18rem;
+  letter-spacing: -0.02em;
+}
+
+.suite-nav {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.28);
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  gap: 2px;
+}
+
+.suite-link {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.84);
+  text-decoration: none;
+  padding: 0.38rem 0.82rem;
+  border-radius: var(--radius-pill);
+  transition: background-color 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+
+.suite-link:hover {
+  color: #FFFFFF;
+}
+
+.suite-link[aria-current="page"] {
+  background: var(--pop-gold);
+  color: var(--ink);
+}
+
+.masthead-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: var(--stage-rail);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-pill {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.76rem;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0.28rem 0.5rem;
+  border-radius: 7px;
+}
+
+.lang-pill[aria-current="page"] {
+  background: #FFFFFF;
+  color: var(--ink-brand);
+}
+
+.nav-store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--pop-gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  text-decoration: none;
+  padding: 0.46rem 0.85rem;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+  white-space: nowrap;
+}
+
+.nav-store-btn:hover {
+  background: var(--pop-gold-hover);
+  transform: translateY(-1px);
+}
+
+/* ─── Chapter 1: Meemaw Luminous Atelier & Cahier Seyès / Petits Carreaux Stage ─── */
+
+.stage-chapter {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--stage-poche);
+  background-image: radial-gradient(ellipse 72% 68% at 36% 50%, var(--stage-glow) 0%, var(--stage-poche) 58%, var(--stage-slate) 100%);
+  color: #FFFFFF;
+  padding: 0.78rem 1rem 1.8rem;
+  border-bottom: 3px solid var(--ink);
+}
+
+/* Subtle Architectural Seyès / Squared Notebook Blueprint Ruling on the Atelier Desk */
+.stage-chapter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 209, 59, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px, 36px 36px, 144px 144px;
+  mask-image: radial-gradient(ellipse 80% 78% at 44% 50%, rgba(0, 0, 0, 0.92) 15%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 44% 50%, rgba(0, 0, 0, 0.92) 15%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stage-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.stage-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.stage-heading-group {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.stage-heading-group h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.05vw, 1.72rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.stage-subtitle {
+  margin: 0.14rem 0 0;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* J / J-1 / J-2 / J-3 Day Switcher */
+.day-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+}
+
+.day-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 0.44rem 0.76rem;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--stage-card-border);
+  background: var(--stage-rail);
+  color: #FFFFFF;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-color 150ms ease;
+}
+
+.day-tab:hover {
+  border-color: rgba(255, 209, 59, 0.75);
+  transform: translateY(-1px);
+}
+
+.day-tab[aria-selected="true"] {
+  background: var(--pop-gold);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+}
+
+.day-tab--today {
+  background: rgba(255, 209, 59, 0.14);
+  border-color: rgba(255, 209, 59, 0.55);
+  color: var(--pop-gold);
+}
+
+.day-tab .solved-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #136B42;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+}
+
+/* Two-Column Desktop Theater / Single-Screen Mobile Cockpit */
+.arcade-theater {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.board-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.58rem;
+}
+
+/* Clue & Mathus Target Readout Bar */
+.clue-banner {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  background: var(--stage-card-bg);
+  border: 2px solid var(--stage-card-border);
+  border-radius: var(--radius-surface);
+  padding: 0.6rem 0.92rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.clue-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.clue-meta {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: var(--pop-gold);
+}
+
+.clue-text {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #FFFFFF;
+  line-height: 1.3;
+}
+
+.target-plaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--pop-gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--ink);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Toast / Inline Feedback Banner */
+.status-toast {
+  min-height: 1.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.26rem 0.82rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  pointer-events: none;
+}
+
+.status-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.status-toast[data-tone="error"] {
+  background: #FFE5E2;
+  color: #8E1B10;
+  border: 2px solid #E06B5E;
+}
+
+.status-toast[data-tone="info"] {
+  background: #FFF6D6;
+  color: var(--ink);
+  border: 2px solid var(--pop-gold-deep);
+}
+
+.status-toast[data-tone="win"] {
+  background: #1FE06F;
+  color: #062E15;
+  border: 2px solid #0A7D37;
+}
+
+/* ─── 6-Row 2.5D Cahier Seyès / Petits Carreaux Board Tray ─── */
+
+.grid-stage {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px 15px 15px 22px;
+  background-color: #FCFBF7;
+  background-image:
+    linear-gradient(90deg, transparent 0 11px, rgba(201, 42, 62, 0.34) 11px 12.5px, transparent 12.5px),
+    repeating-linear-gradient(180deg, transparent 0 13px, rgba(74, 128, 212, 0.13) 13px 14px);
+  border: 3px solid #FFFFFF;
+  border-radius: 22px;
+  box-shadow:
+    0 8px 0 var(--tray-wall),
+    0 20px 42px rgba(0, 0, 0, 0.36),
+    inset 0 -2px 5px rgba(175, 155, 138, 0.24);
+  perspective: 900px;
+}
+
+body[data-theme="math"] .grid-stage {
+  padding: 13px 15px 15px;
+  background-image:
+    linear-gradient(to right, rgba(18, 110, 81, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 110, 81, 0.09) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), minmax(0, 50px));
+  justify-content: center;
+  gap: 7px;
+}
+
+.grid-row.is-shaking {
+  animation: rowShake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* Empty Recessed Keycap Socket on the Cahier Tray */
+.grid-tile {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  max-width: 100%;
+  padding-bottom: 2px;
+  border-radius: 12px;
+  background: var(--socket-bg);
+  border: 2px solid var(--socket-border);
+  box-shadow: inset 0 2px 5px rgba(14, 27, 49, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.18rem, 3.8vw, 1.54rem);
+  color: var(--ink-brand);
+  user-select: none;
+  transform-style: preserve-3d;
+  transition: border-color 120ms ease, transform 120ms ease, background-color 120ms ease;
+}
+
+.grid-tile-label {
+  position: relative;
+  z-index: 2;
+  line-height: 1;
+}
+
+.grid-row.is-active .grid-tile:not(.is-locked) {
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--socket-active-border);
+}
+
+.grid-tile.is-incoming {
+  border: 2.5px dashed var(--pop-gold-deep) !important;
+  background: #FFF7D6 !important;
+  transform: scale(0.95);
+}
+
+/* Typed 2.5D Sculpted Candy Keycap snapped into the grid socket! */
+.grid-tile.is-filled {
+  background: linear-gradient(180deg, var(--key-face-top) 0%, var(--key-face-bottom) 100%) !important;
+  border: 2px solid var(--key-border) !important;
+  box-shadow:
+    0 4px 0 var(--key-wall),
+    0 7px 12px rgba(0, 0, 0, 0.18) !important;
+  color: var(--key-ink) !important;
+}
+
+/* Inner concave glossy top dish on every filled or evaluated 2.5D grid keycap! */
+.grid-tile.is-filled::before,
+.grid-tile.is-locked-initial::before,
+.grid-tile.is-confirmed-green::before,
+.grid-tile[data-state="correct"]::before,
+.grid-tile[data-state="misplaced"]::before,
+.grid-tile[data-state="absent"]::before {
+  content: "";
+  position: absolute;
+  inset: 3px 3px 5px 3px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(243, 238, 255, 0.22) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Confirmed Green Memory while typing on active row (Col 0 Motus + any re-typed green char) */
+.grid-tile.is-locked-initial,
+.grid-tile.is-confirmed-green {
+  background: linear-gradient(180deg, var(--candy-green-top) 0%, var(--candy-green-bot) 100%) !important;
+  border: 2px solid #0D8E40 !important;
+  box-shadow:
+    0 4px 0 var(--candy-green-wall),
+    0 7px 12px rgba(0, 0, 0, 0.2) !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.grid-tile.is-locked-initial::before,
+.grid-tile.is-confirmed-green::before,
+.grid-tile[data-state="correct"]::before,
+.grid-tile[data-state="misplaced"]::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+/* Phantom hint for an empty column whose green character was already discovered */
+.grid-tile.is-phantom {
+  background: rgba(35, 214, 107, 0.18) !important;
+  border: 2px dashed #14A850 !important;
+  color: #0B7A36 !important;
+}
+
+.grid-tile.is-phantom::after {
+  content: "•";
+  position: absolute;
+  bottom: 2px;
+  font-size: 0.76rem;
+  color: #0E9343;
+}
+
+/* Subtle warning if player types an already-eliminated key or repeats orange in the exact same wrong spot */
+.grid-tile.is-known-absent-warn {
+  background: linear-gradient(180deg, #E3DCEF 0%, #CFC6E2 100%) !important;
+  border-color: #B9AED2 !important;
+  box-shadow: 0 3px 0 #9F93BC !important;
+  color: rgba(34, 24, 60, 0.48) !important;
+}
+
+.grid-tile.is-same-spot-orange {
+  border: 2.5px dashed var(--candy-amber-top) !important;
+}
+
+/* Crisp Meemaw Brand + Pop-Gold Active Cursor on the Cahier Tray */
+.grid-tile.is-cursor {
+  border-color: var(--stage-poche) !important;
+  border-style: solid !important;
+  border-width: 2.5px;
+  box-shadow: 0 0 0 3.5px var(--pop-gold) !important;
+}
+
+.grid-tile.is-filled.is-cursor {
+  box-shadow: 0 4px 0 var(--key-wall), 0 0 0 3.5px var(--pop-gold) !important;
+}
+
+.grid-tile.is-confirmed-green.is-cursor {
+  box-shadow: 0 4px 0 var(--candy-green-wall), 0 0 0 3.5px var(--pop-gold) !important;
+}
+
+.grid-tile.is-cursor .cursor-caret {
+  position: absolute;
+  bottom: 4px;
+  left: 24%;
+  right: 24%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--stage-poche);
+  z-index: 3;
+}
+
+.grid-tile.is-confirmed-green.is-cursor .cursor-caret {
+  background: #FFFFFF;
+}
+
+.grid-tile.is-pop {
+  animation: tileLandBounce 240ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+/* Evaluated 2.5D Sculpted Candy Keycap Tiles on the Grid! */
+.grid-tile[data-state="correct"] {
+  background: linear-gradient(180deg, var(--candy-green-top) 0%, var(--candy-green-bot) 100%) !important;
+  border: 2px solid #0D8E40 !important;
+  box-shadow:
+    0 4px 0 var(--candy-green-wall),
+    0 7px 13px rgba(0, 0, 0, 0.22) !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.grid-tile[data-state="misplaced"] {
+  background: linear-gradient(180deg, var(--candy-amber-top) 0%, var(--candy-amber-bot) 100%) !important;
+  border: 2px solid #C56900 !important;
+  box-shadow:
+    0 4px 0 var(--candy-amber-wall),
+    0 7px 13px rgba(0, 0, 0, 0.2),
+    inset 0 0 0 2.5px rgba(255, 255, 255, 0.9) !important;
+  border-radius: 14px;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.36);
+}
+
+/* Evaluated Absent Tile = Recessed Frosted 2.5D Keycap (matching keyboard!) */
+.grid-tile[data-state="absent"] {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #DFD8EC 0%, #CFC7E2 100%) !important;
+  border: 2px solid #BEB4D6 !important;
+  box-shadow: 0 2px 0 #A094BE !important;
+  color: rgba(34, 24, 60, 0.46) !important;
+}
+.grid-tile[data-state="absent"]::before {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.grid-tile.is-flipping {
+  animation: tileCandyReveal 360ms cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.grid-tile.is-winning-bounce {
+  animation: winBounce 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Combo Starburst Overlay (@mariatwice_ x61 COMBO / GOLD! flair) */
+.combo-burst {
+  position: absolute;
+  top: -18px;
+  right: -16px;
+  z-index: 15;
+  background: var(--pop-gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-control);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+  transform: rotate(4deg) scale(0);
+  opacity: 0;
+  font-variant-numeric: tabular-nums;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+  pointer-events: none;
+}
+
+.combo-burst.is-active {
+  transform: rotate(4deg) scale(1);
+  opacity: 1;
+}
+
+/* ─── @mariatwice_ 2.5D Mechanical Candy Keyboard ─── */
+
+.candy-keyboard {
+  width: 100%;
+  max-width: 590px;
+  background: linear-gradient(180deg, var(--tray-top) 0%, var(--tray-bottom) 100%);
+  border: 3px solid #FFFFFF;
+  border-radius: 24px;
+  padding: 10px 10px 15px;
+  box-shadow:
+    0 9px 0 var(--tray-wall),
+    0 22px 44px rgba(0, 0, 0, 0.42),
+    inset 0 -3px 6px rgba(175, 155, 138, 0.32);
+  user-select: none;
+}
+
+.kb-bezel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 4px 8px;
+}
+
+.kb-led-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.75rem;
+  color: #5A4B6C;
+}
+
+.kb-led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #23D66B;
+  border: 1.5px solid #0E9343;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.kb-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.kb-mini-btn {
+  appearance: none;
+  background: #FFFFFF;
+  color: var(--key-ink);
+  border: 1.5px solid #D5CBEB;
+  box-shadow: 0 2px 0 #BFB2DC;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.73rem;
+  padding: 0.24rem 0.55rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.kb-mini-btn:hover {
+  background: #F7F3FF;
+}
+
+.kb-mini-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #BFB2DC;
+}
+
+.kb-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Sculpted 2.5D PBT Keycap */
+.keycap {
+  position: relative;
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 48px;
+  padding: 0 2px 3px;
+  border-radius: 12px;
+  border: 1.5px solid var(--key-border);
+  background: linear-gradient(180deg, var(--key-face-top) 0%, var(--key-face-bottom) 100%);
+  box-shadow:
+    0 5px 0 var(--key-wall),
+    0 7px 11px rgba(0, 0, 0, 0.14);
+  color: var(--key-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.04rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 75ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    box-shadow 75ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    background 180ms ease,
+    opacity 180ms ease;
+}
+
+/* Concave glossy top dish on every mechanical keycap */
+.keycap::before {
+  content: "";
+  position: absolute;
+  inset: 3px 3px 5px 3px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(243, 238, 255, 0.25) 100%);
+  pointer-events: none;
+}
+
+.keycap-label {
+  position: relative;
+  z-index: 2;
+  line-height: 1;
+}
+
+.keycap:hover:not([data-state="absent"]) {
+  filter: brightness(1.02);
+}
+
+/* Physical 4px switch depression */
+.keycap:active,
+.keycap.is-pressed {
+  transform: translateY(4px) !important;
+  box-shadow:
+    0 1px 0 var(--key-wall),
+    0 2px 4px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Expanding Shockwave Ring on Key Hit (@mariatwice_ signature) */
+.key-shockwave {
+  position: absolute;
+  inset: -3px;
+  border-radius: 14px;
+  border: 2.5px solid #7C5CFA;
+  pointer-events: none;
+  animation: keyRipple 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.keycap--wide {
+  flex: 1.65 1 0;
+  font-size: 0.84rem;
+  letter-spacing: -0.01em;
+}
+
+.keycap--back {
+  flex: 1.35 1 0;
+  background: linear-gradient(180deg, #FFF0F0 0%, #FAD8D8 100%);
+  border-color: #EBBABA;
+  box-shadow: 0 5px 0 #CFA0A0, 0 7px 11px rgba(0, 0, 0, 0.14);
+  color: #6B1D1D;
+}
+.keycap--back::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 225, 225, 0.2) 100%);
+}
+
+.keycap--enter {
+  flex: 1.85 1 0;
+  background: linear-gradient(180deg, #FFE062 0%, #F7B928 100%);
+  border-color: #C99100;
+  box-shadow: 0 5px 0 #AD7A00, 0 7px 12px rgba(0, 0, 0, 0.18);
+  color: var(--ink);
+}
+.keycap--enter::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 209, 59, 0.15) 100%);
+}
+.keycap--enter.is-ready {
+  animation: readyPulse 1.6s infinite ease-in-out;
+}
+
+/* Mathus Dedicated Keypad Layout */
+.candy-keyboard[data-mode="mathus"] {
+  max-width: 470px;
+}
+.candy-keyboard[data-mode="mathus"] .keycap {
+  height: 47px;
+  font-size: 1.2rem;
+}
+
+.keycap--op {
+  background: linear-gradient(180deg, var(--candy-op-top) 0%, var(--candy-op-bot) 100%);
+  border-color: #A2C4F6;
+  box-shadow: 0 5px 0 var(--candy-op-wall), 0 7px 11px rgba(0, 0, 0, 0.14);
+  color: var(--candy-op-ink);
+  font-size: 1.36rem !important;
+}
+.keycap--op::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(210, 230, 255, 0.2) 100%);
+}
+
+/* State-Lit Candy Keycaps */
+.keycap[data-state="correct"] {
+  background: linear-gradient(180deg, var(--candy-green-top) 0%, var(--candy-green-bot) 100%);
+  border-color: #0E9343;
+  box-shadow: 0 5px 0 var(--candy-green-wall), 0 7px 12px rgba(0, 0, 0, 0.18);
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.keycap[data-state="correct"]::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.04) 100%);
+}
+
+.keycap[data-state="misplaced"] {
+  background: linear-gradient(180deg, var(--candy-amber-top) 0%, var(--candy-amber-bot) 100%);
+  border-color: #C56900;
+  box-shadow: 0 5px 0 var(--candy-amber-wall), 0 7px 12px rgba(0, 0, 0, 0.18);
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.36);
+}
+.keycap[data-state="misplaced"]::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.04) 100%);
+}
+
+/* Recessed Frosted Absent Keycaps (@mariatwice_ fogged right-side keys) */
+.keycap[data-state="absent"] {
+  transform: translateY(2.5px);
+  background: #DFD8EC;
+  border-color: #CBC2DF;
+  box-shadow: 0 2px 0 #B6ACD0;
+  color: rgba(34, 24, 60, 0.34);
+}
+.keycap[data-state="absent"]::before {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ─── Side Coach, Rule Reveal & Conversion Column ─── */
+
+.coach-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.meemaw-coach-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.15rem 0;
+}
+
+.coach-avatar {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 7px 14px rgba(0, 0, 0, 0.42));
+}
+
+.coach-bubble {
+  position: relative;
+  margin: 0;
+  flex: 1;
+  background: #FCFBF7;
+  color: var(--ink-brand);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-surface);
+  padding: 0.82rem 1.02rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.44;
+}
+
+.coach-bubble::before {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 9px 11px 9px 0;
+  border-style: solid;
+  border-color: transparent var(--ink) transparent transparent;
+}
+
+.coach-bubble::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 7px 9px 7px 0;
+  border-style: solid;
+  border-color: transparent #FCFBF7 transparent transparent;
+}
+
+/* Cardless Inline Legend Strip */
+.legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.05rem;
+  padding: 0.1rem 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(234, 242, 255, 0.92);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.legend-swatch--correct {
+  background: var(--candy-green-bot);
+  border: 1.5px solid #FFFFFF;
+}
+.legend-swatch--misplaced {
+  background: var(--candy-amber-bot);
+  box-shadow: inset 0 0 0 2.5px #FFFFFF;
+  border-radius: 6px;
+}
+.legend-swatch--absent {
+  background: linear-gradient(180deg, #DFD8EC 0%, #CFC7E2 100%);
+  border: 1.5px solid #B6ACD0;
+}
+
+/* Post-Game Pedagogical Reveal & Share Plaque */
+.reveal-plaque {
+  display: none;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-surface);
+  padding: 1.15rem 1.2rem;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+}
+
+.reveal-plaque.is-visible {
+  display: block;
+  animation: plaqueSlideIn 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.reveal-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.38rem;
+  color: var(--ink-brand);
+  letter-spacing: -0.02em;
+}
+
+.reveal-score-pill {
+  background: var(--pop-gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.86rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink);
+}
+
+.reveal-rule {
+  margin: 0 0 0.95rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--stage-tint);
+  border: 1.5px solid rgba(14, 27, 49, 0.16);
+  border-radius: var(--radius-control);
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.reveal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.btn-share-grid {
+  appearance: none;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  background: #136B42;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.94rem;
+  padding: 0.74rem 1rem;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--ink);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.btn-share-grid:hover {
+  background: #0D5232;
+  transform: translateY(-1px);
+}
+
+.btn-duel-ios {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  width: 100%;
+  background: var(--pop-gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--ink);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.btn-duel-ios:hover {
+  background: var(--pop-gold-hover);
+  transform: translateY(-1px);
+}
+
+.btn-next-catchup {
+  appearance: none;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: var(--paper-stone);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 0.66rem 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+
+.btn-next-catchup:hover {
+  background: #E8E2D8;
+}
+
+/* App Store Today #N Card inside Stage (Icon #2 of 3) */
+.today-hook-card {
+  background: var(--stage-card-bg);
+  border: 2px solid rgba(255, 209, 59, 0.68);
+  border-radius: var(--radius-surface);
+  padding: 1rem 1.08rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+.today-hook-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.38rem;
+}
+
+.today-hook-app-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(255, 209, 59, 0.8);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+  flex-shrink: 0;
+}
+
+.today-hook-copy h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.06rem;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--pop-gold);
+}
+
+.today-hook-copy p {
+  margin: 0 0 0.72rem;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.42;
+}
+
+.btn-appstore-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  background: var(--pop-gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  text-decoration: none;
+  padding: 0.58rem 0.88rem;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--ink);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.btn-appstore-gold:hover {
+  background: var(--pop-gold-hover);
+  transform: translateY(-1px);
+}
+
+.qr-mini-box {
+  background: #FFFFFF;
+  padding: 6px;
+  border-radius: 11px;
+  border: 2px solid var(--ink);
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.qr-mini-box img {
+  display: block;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto;
+}
+
+.qr-mini-caption {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+/* ─── Chapter 2: Pop Gold Active Conversion Band ─── */
+
+.gold-chapter {
+  background: var(--pop-gold);
+  color: var(--ink);
+  border-bottom: 3px solid var(--ink);
+  padding: 2.1rem 1.25rem;
+}
+
+.gold-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.gold-copy-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.gold-app-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 13px;
+  border: 2px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(26, 18, 11, 0.22);
+  flex-shrink: 0;
+}
+
+.gold-copy {
+  max-width: 680px;
+}
+
+.gold-copy h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+  line-height: 1.14;
+  letter-spacing: -0.024em;
+  margin: 0 0 0.45rem;
+}
+
+.gold-copy p {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #2A1D10;
+}
+
+.gold-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.btn-dark-ink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 0.82rem 1.28rem;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  transition: transform 150ms ease;
+}
+
+.btn-dark-ink:hover {
+  transform: translateY(-2px);
+}
+
+.btn-print-sheet {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 0.8rem 1.15rem;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.btn-print-sheet:hover {
+  background: var(--paper-stone);
+  transform: translateY(-2px);
+}
+
+/* ─── Chapter 3: Crisp Paper Ink-Ruled SEO/GEO & Printable Ledger ─── */
+
+.paper-chapter {
+  background: var(--crisp-paper);
+  color: var(--ink);
+  padding: 3.4rem 1.25rem 4rem;
+  border-bottom: 3px solid var(--ink);
+}
+
+.paper-shell {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  margin-bottom: 3rem;
+}
+
+.ledger-col {
+  padding: 1.5rem 1.35rem;
+  border-right: 1.5px solid rgba(26, 18, 11, 0.22);
+}
+
+.ledger-col:last-child {
+  border-right: none;
+}
+
+.ledger-col h2,
+.ledger-col h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.26rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.55rem;
+}
+
+.ledger-col p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* Printable Worksheet Preview Ledger (Adam Lyttle Teacher/Parent Flywheel) */
+.worksheet-section {
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-surface);
+  padding: 1.75rem 1.85rem;
+  background: #FCFBF7;
+  margin-bottom: 3rem;
+}
+
+.worksheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.1rem;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 1.25rem;
+}
+
+.worksheet-head h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.48rem;
+  margin: 0 0 0.3rem;
+}
+
+.worksheet-head p {
+  margin: 0;
+  color: var(--ink-secondary);
+  max-width: 62ch;
+}
+
+.worksheet-exercises {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.worksheet-box {
+  background: transparent;
+  border: none;
+  border-right: 1.5px solid rgba(26, 18, 11, 0.2);
+  border-radius: 0;
+  padding: 0.25rem 1.25rem;
+}
+
+.worksheet-box:first-child {
+  padding-left: 0;
+}
+
+.worksheet-box:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.worksheet-box h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.02rem;
+  margin: 0 0 0.35rem;
+}
+
+.worksheet-box p {
+  margin: 0 0 0.65rem;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.print-blank-slots {
+  display: flex;
+  gap: 5px;
+}
+
+.print-slot {
+  width: 28px;
+  height: 30px;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+/* FAQ & Cross-Links */
+.faq-ledger h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.65rem;
+  margin: 0 0 1.1rem;
+}
+
+.faq-item {
+  border-top: 1.5px solid rgba(26, 18, 11, 0.2);
+  padding: 1.05rem 0;
+}
+
+.faq-item:last-child {
+  border-bottom: 1.5px solid rgba(26, 18, 11, 0.2);
+}
+
+.faq-item h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin: 0 0 0.35rem;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--ink-secondary);
+  max-width: 74ch;
+}
+
+.cross-suite-links {
+  margin-top: 2.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cross-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-radius: 11px;
+  border: 2px solid var(--ink);
+  background: var(--paper-stone);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.cross-link-pill:hover {
+  background: var(--pop-gold);
+}
+
+/* Footer */
+.site-footer {
+  background: var(--stage-slate);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 2rem 1.25rem;
+  font-size: 0.88rem;
+}
+
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--pop-gold);
+}
+
+/* Confetti Canvas & 2.5D Physics Falling/Flying Keycaps (@mariatwice_ style) */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 80;
+}
+
+.fx-keycap {
+  position: fixed;
+  z-index: 140;
+  pointer-events: none;
+  border-radius: 12px;
+  border: 2px solid #D5CBEB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EAE3F8 100%);
+  box-shadow: 0 6px 0 #B6A7D8, 0 14px 26px rgba(0, 0, 0, 0.34);
+  color: var(--key-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.fx-keycap::before {
+  content: "";
+  position: absolute;
+  inset: 3px 3px 5px 3px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(243, 238, 255, 0.22) 100%);
+  pointer-events: none;
+}
+
+.fx-keycap span {
+  position: relative;
+  z-index: 2;
+}
+
+.fx-keycap--absent {
+  background: linear-gradient(180deg, #EDE8F6 0%, #D4CCE6 100%);
+  border-color: #BFB5D6;
+  box-shadow: 0 5px 0 #9D92B8, 0 12px 20px rgba(0, 0, 0, 0.36);
+  color: #4D4168;
+}
+.fx-keycap--absent::before {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.fx-keycap--green {
+  background: linear-gradient(180deg, var(--candy-green-top) 0%, var(--candy-green-bot) 100%);
+  border-color: #0D8E40;
+  box-shadow: 0 5px 0 var(--candy-green-wall), 0 12px 22px rgba(0, 0, 0, 0.34);
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.fx-keycap--green::before,
+.fx-keycap--amber::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+.fx-keycap--amber {
+  background: linear-gradient(180deg, var(--candy-amber-top) 0%, var(--candy-amber-bot) 100%);
+  border-color: #C56900;
+  box-shadow: 0 5px 0 var(--candy-amber-wall), 0 12px 22px rgba(0, 0, 0, 0.34);
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Cross-Game Bridge Button & Sidebar Card (Motus <-> Mathus) */
+.btn-sibling-game {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  background: var(--stage-poche);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 0.68rem 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.btn-sibling-game:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.sibling-bridge-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  border-radius: 14px;
+  padding: 0.75rem 0.95rem;
+  text-decoration: none;
+  color: #FFFFFF;
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.sibling-bridge-card:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--pop-gold);
+  transform: translateY(-1px);
+}
+
+.sibling-bridge-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.sibling-bridge-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--pop-gold);
+}
+
+.sibling-bridge-sub {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.sibling-bridge-arrow {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--pop-gold);
+  flex-shrink: 0;
+}
+
+.inline-app-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  flex-shrink: 0;
+  display: block;
+}
+
+.sibling-bridge-left {
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  min-width: 0;
+}
+
+.sibling-bridge-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+/* Explicit Today J iOS-Only Quiet Link under Day Tabs (Zero duplicate app icon) */
+.ios-exclusive-note {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: transparent;
+  border: none;
+  color: rgba(255, 236, 166, 0.92);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.1rem 0.2rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 209, 59, 0.45);
+  text-underline-offset: 3px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+.ios-exclusive-note:hover {
+  color: #FFFFFF;
+  text-decoration-color: var(--pop-gold);
+}
+
+/* Today #N iOS-Exclusive Lock Modal */
+.ios-lock-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(5, 13, 28, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.ios-lock-backdrop.is-open {
+  display: flex;
+}
+
+.ios-lock-dialog {
+  width: 100%;
+  max-width: 500px;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 1.4rem 1.45rem;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48);
+  position: relative;
+}
+
+.ios-lock-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--paper-stone);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.ios-lock-app-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.65rem;
+  padding-right: 2.2rem;
+}
+
+.ios-lock-app-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  border: 2px solid var(--ink);
+  box-shadow: 0 8px 18px rgba(26, 18, 11, 0.16);
+  flex-shrink: 0;
+}
+
+.ios-lock-dialog h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.28rem;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.ios-lock-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.ios-lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--pop-gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.76rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+}
+
+.ios-lock-app-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.ios-lock-dialog p {
+  margin: 0 0 0.85rem;
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+}
+
+.ios-lock-perks {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--stage-tint);
+  border-radius: 12px;
+  border: 1.5px solid rgba(14, 27, 49, 0.14);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ios-lock-perks li {
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+}
+
+.ui-svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: -2px;
+}
+
+.ios-lock-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ios-lock-cta-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ios-lock-cta-col .btn-appstore-gold {
+  justify-content: center;
+  width: 100%;
+  padding: 0.75rem 1rem;
+}
+
+.btn-back-to-j1 {
+  appearance: none;
+  width: 100%;
+  background: var(--paper-stone);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 11px;
+  padding: 0.58rem 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-replay-grid {
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  color: var(--ink-secondary);
+  border: 1.5px dashed rgba(26, 18, 11, 0.32);
+  border-radius: 10px;
+  padding: 0.46rem 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-replay-grid:hover {
+  background: var(--paper-stone);
+  color: var(--ink);
+}
+
+/* ─── Keyframes ─── */
+
+@keyframes tileLandBounce {
+  0% { transform: scale(0.84) translateY(-6px); }
+  55% { transform: scale(1.14) translateY(2px); }
+  80% { transform: scale(0.96) translateY(0); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes tileCandyReveal {
+  0% { transform: scale(1) translateY(0); }
+  32% { transform: scale(0.86) translateY(5px); }
+  68% { transform: scale(1.16) translateY(-4px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes kbFlashLed {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.45); background: var(--pop-gold); border-color: var(--ink); }
+  100% { transform: scale(1); }
+}
+
+.kb-led.is-flashing {
+  animation: kbFlashLed 260ms ease-out;
+}
+
+@keyframes tilePop {
+  0% { transform: scale(0.92); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes tileFlip {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(88deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+@keyframes winBounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-11px) scale(1.05); }
+  70% { transform: translateY(2px); }
+}
+
+@keyframes rowShake {
+  10%, 90% { transform: translateX(-3px); }
+  20%, 80% { transform: translateX(5px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+
+@keyframes keyRipple {
+  0% { transform: scale(0.94); opacity: 0.88; }
+  100% { transform: scale(1.36); opacity: 0; }
+}
+
+@keyframes readyPulse {
+  0%, 100% { box-shadow: 0 5px 0 #AD7A00, 0 0 0 0 rgba(255, 209, 59, 0.55); }
+  50% { box-shadow: 0 5px 0 #AD7A00, 0 0 0 6px rgba(255, 209, 59, 0); }
+}
+
+@keyframes plaqueSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Responsive Mobile Cockpit (390px iPhone / 360px Android) ─── */
+
+@media (max-width: 960px) {
+  .arcade-theater {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .ledger-grid,
+  .worksheet-exercises {
+    grid-template-columns: 1fr;
+  }
+  .ledger-col,
+  .worksheet-box {
+    border-right: none;
+    border-bottom: 1.5px solid rgba(26, 18, 11, 0.2);
+    padding: 1.1rem 0;
+  }
+  .ledger-col:last-child,
+  .worksheet-box:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .masthead-inner {
+    flex-wrap: wrap;
+    padding: 0.5rem 0.85rem;
+    gap: 0.45rem;
+  }
+  .suite-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .suite-link {
+    flex: 1;
+    text-align: center;
+    padding: 0.34rem 0.4rem;
+    font-size: 0.78rem;
+  }
+  .stage-chapter {
+    padding: 0.7rem 0.65rem 1.4rem;
+  }
+  .stage-subtitle {
+    display: none;
+  }
+  .day-tab {
+    font-size: 0.75rem;
+    padding: 0.36rem 0.56rem;
+  }
+  .grid-stage {
+    gap: 5px;
+    width: 100%;
+    max-width: 392px;
+    padding: 10px 10px 12px 15px;
+  }
+  .grid-row {
+    grid-template-columns: repeat(var(--cols, 6), minmax(0, 44px));
+    gap: 5px;
+  }
+  .grid-tile {
+    width: auto;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-height: 44px;
+    border-radius: 9px;
+    font-size: 1.18rem;
+  }
+  .candy-keyboard {
+    padding: 8px 6px 12px;
+    border-radius: 18px;
+  }
+  .kb-rows {
+    gap: 7px;
+  }
+  .kb-row {
+    gap: 4px;
+  }
+  .keycap {
+    height: 43px;
+    border-radius: 9px;
+    font-size: 0.96rem;
+  }
+  .keycap::before {
+    inset: 2px 2px 4px 2px;
+    border-radius: 6px;
+  }
+  .qr-mini-box {
+    display: none;
+  }
+  .btn-appstore-gold {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── @media print: Clean 1-Page A4 / Letter Teacher & Parent PDF Worksheet ─── */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .masthead,
+  .stage-chapter,
+  .gold-chapter,
+  .faq-ledger,
+  .cross-suite-links,
+  .site-footer,
+  #confettiCanvas,
+  .btn-print-sheet {
+    display: none !important;
+  }
+  .paper-chapter {
+    padding: 0 !important;
+    border: none !important;
+  }
+  .worksheet-section {
+    border: 2px solid #000000 !important;
+    background: #FFFFFF !important;
+    margin: 0 0 12mm !important;
+    break-inside: avoid;
+  }
+  .worksheet-exercises {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .ledger-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    margin-bottom: 0 !important;
+  }
+  .qr-print-only {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+  }
+}

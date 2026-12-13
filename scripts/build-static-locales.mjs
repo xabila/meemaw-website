@@ -428,6 +428,14 @@ for (const lang of ['en', 'es']) {
     body = replaceAttrById(body, 'suiteHunterFooterLink', 'href', `/hunter/${lang}/`);
     body = replaceAttrById(body, 'compGuideLink', 'href', d.comp_guide_url);
     body = replaceAttrById(body, 'footerCompLink', 'href', d.comp_guide_url);
+    if (d.daily_game_url) {
+        body = replaceAttrById(body, 'heroDailyGameBtn', 'href', d.daily_game_url);
+        body = replaceAttrById(body, 'navDailyGameBtn', 'href', d.daily_game_url);
+        body = replaceAttrById(body, 'bannerDailyGameBtn', 'href', d.daily_game_url);
+    }
+    if (d.sibling_game_url) {
+        body = replaceAttrById(body, 'bannerSiblingGameBtn', 'href', d.sibling_game_url);
+    }
 
     // Localized screenshots & alt text
     body = body.replace(/<img\b([^>]*\bdata-shot="([a-z0-9]+)"[^>]*)>/gi, (_, attrs, idx) => {
@@ -679,6 +687,14 @@ for (const lang of ['en', 'es']) {
     body = body.replace('<a href="/" class="suite-sibling">', `<a href="/${lang}/" class="suite-sibling">`);
     body = replaceAttrById(body, 'compGuideLink', 'href', d.comp_guide_url);
     body = replaceAttrById(body, 'footerCompLink', 'href', d.comp_guide_url);
+    if (d.daily_game_url) {
+        body = replaceAttrById(body, 'heroDailyGameBtn', 'href', d.daily_game_url);
+        body = replaceAttrById(body, 'navDailyGameBtn', 'href', d.daily_game_url);
+        body = replaceAttrById(body, 'bannerDailyGameBtn', 'href', d.daily_game_url);
+    }
+    if (d.sibling_game_url) {
+        body = replaceAttrById(body, 'bannerSiblingGameBtn', 'href', d.sibling_game_url);
+    }
 
     body = body.replace(/<img\b([^>]*\bdata-shot="(\d)"[^>]*)>/gi, (_, attrs, idx) => {
         const cap = d['cap_' + idx] || '';
@@ -1039,6 +1055,28 @@ const clusters = [
         alternates: [
             { hreflang: 'fr', loc: 'https://meemaw.app/hunter/meilleurs-jeux-iphone-airplay-apple-tv-famille-sans-manette.html' },
             { hreflang: 'en', loc: 'https://meemaw.app/hunter/best-iphone-airplay-apple-tv-party-games-no-controller.html' }
+        ]
+    },
+    {
+        priority: '0.95',
+        changefreq: 'daily',
+        lastmod: '2026-12-13',
+        xDefault: 'https://meemaw.app/mot-du-jour/',
+        alternates: [
+            { hreflang: 'fr', loc: 'https://meemaw.app/mot-du-jour/' },
+            { hreflang: 'en', loc: 'https://meemaw.app/en/french-word-game/' },
+            { hreflang: 'es', loc: 'https://meemaw.app/es/juego-palabra-frances/' }
+        ]
+    },
+    {
+        priority: '0.95',
+        changefreq: 'daily',
+        lastmod: '2026-12-13',
+        xDefault: 'https://meemaw.app/math/mathus-du-jour/',
+        alternates: [
+            { hreflang: 'fr', loc: 'https://meemaw.app/math/mathus-du-jour/' },
+            { hreflang: 'en', loc: 'https://meemaw.app/math/en/daily-math-puzzle/' },
+            { hreflang: 'es', loc: 'https://meemaw.app/math/es/reto-calculo-mental/' }
         ]
     },
     {

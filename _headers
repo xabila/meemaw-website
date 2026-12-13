@@ -19,6 +19,9 @@
 /hunter/i18n.js
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+/assets/daily-game/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
