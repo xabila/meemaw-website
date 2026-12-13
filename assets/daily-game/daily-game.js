@@ -755,6 +755,10 @@
     if (dom.iosLockCtaText) dom.iosLockCtaText.textContent = T.iosLockCta;
     if (dom.iosLockBackBtn) dom.iosLockBackBtn.textContent = T.iosLockBack;
     dom.iosLockBackdrop.classList.add("is-open");
+    window.meemawTrackWeb?.("web_ios_lock_opened", {
+      today_issue: Number(todayIssue) || 0,
+      offset: state.offset,
+    });
   }
 
   function closeIosLockModal() {
@@ -978,6 +982,10 @@
         }
         if (t.offset !== state.offset && !state.isRevealing) {
           playKeyThock(false);
+          window.meemawTrackWeb?.("web_catchup_switched", {
+            from_offset: state.offset,
+            to_offset: t.offset,
+          });
           loadOffset(t.offset);
         }
       });
@@ -1594,6 +1602,13 @@
         return;
       }
 
+      if (data.attemptsUsed === 1) {
+        window.meemawTrackWeb?.("web_game_started", {
+          offset: state.offset,
+          issue: Number(data.issue) || 0,
+          kb_layout: state.kbLayout,
+        });
+      }
       if (sfxEnabled) await ensureAppBuffers(getAudioCtx());
       await animateRowReveal(data);
     } catch {
@@ -1712,6 +1727,14 @@
             state.invalidAttempts
           );
           saveProgress();
+          window.meemawTrackWeb?.("web_game_completed", {
+            offset: state.offset,
+            issue: Number(state.puzzle?.issue) || 0,
+            won: state.won,
+            attempts_used: state.submittedRows.length,
+            elapsed_sec: state.elapsedSeconds,
+            score_pts: state.scorePts,
+          });
           renderGrid();
           renderKeyboard();
           renderDayTabs();
@@ -1733,6 +1756,14 @@
         } else {
           prepareEditableRow();
           saveProgress();
+          window.meemawTrackWeb?.("web_game_completed", {
+            offset: state.offset,
+            issue: Number(state.puzzle?.issue) || 0,
+            won: state.won,
+            attempts_used: state.submittedRows.length,
+            elapsed_sec: state.elapsedSeconds,
+            score_pts: state.scorePts,
+          });
           renderGrid();
           renderKeyboard();
           renderRevealAndCoach();
@@ -1897,6 +1928,12 @@
     playKeyThock(true);
     const text = buildShareText();
     if (!text) return;
+    window.meemawTrackWeb?.("web_grid_shared", {
+      offset: state.offset,
+      issue: Number(state.puzzle?.issue) || 0,
+      won: state.won,
+      attempts_used: state.submittedRows.length,
+    });
     if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
       try {
         await navigator.share({ text });
@@ -1977,6 +2014,10 @@
 
   document.querySelectorAll(".js-print-worksheet").forEach((btn) => {
     btn.addEventListener("click", () => {
+      window.meemawTrackWeb?.("web_worksheet_printed", {
+        offset: state.offset,
+        solved_j1: isOffsetCompleted(1),
+      });
       window.print();
     });
   });
